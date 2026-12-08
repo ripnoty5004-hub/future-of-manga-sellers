@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="en" class="dark no-fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANGA CLASH | Best Quality, Low Price Manga Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0d0a1f',
+                        charcoal: '#16112e',
+                        surface: '#201a3d',
+                        crimson: '#ff6fa8',
+                        cyan: '#7df3ff',
+                    },
+                    boxShadow: {
+                        'neon-crimson': '0 0 20px rgba(255, 111, 168, 0.35)',
+                        'neon-cyan': '0 0 20px rgba(125, 243, 255, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0a1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27273a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff6fa8;
+        }
+
+        /* Subtle Manga Halftone Screen-tone Background */
+        .halftone-bg {
+            background-color: #0d0a1f;
+            background-image: radial-gradient(#1f1f2e 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .halftone-overlay {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+            background-size: 8px 8px;
+        }
+
+        /* Hide scrollbar for genre pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(18, 18, 26, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* 3D Manga Cards */
+        #starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        body { isolation: isolate; }
+        .card-wrap { perspective: 900px; animation: cardIn .7s cubic-bezier(.22,1,.36,1) backwards; }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(40px) rotateX(-25deg) scale(.94); } }
+        .manga-card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s ease, box-shadow .35s ease, border-color .35s ease; }
+        .manga-card.is-tilting { transition: transform .08s linear, box-shadow .35s ease; border-color: rgba(255,111,168,.6); box-shadow: 0 25px 45px -12px rgba(255,111,168,.45), 0 0 25px rgba(125,243,255,.18); }
+        .card-shine { position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: screen; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.28), rgba(125,243,255,.1) 30%, transparent 60%); }
+        .is-tilting .card-shine { opacity: 1; }
+
+        /* 3D Hero Book */
+        .book-stage { perspective: 1200px; width: min(100%, 320px); padding: 12px 24px; }
+        .book-float { transform-style: preserve-3d; animation: float 6s ease-in-out infinite; }
+        .book { position: relative; aspect-ratio: 2/3; transform-style: preserve-3d; animation: swing 9s ease-in-out infinite; }
+        .is-tilting .book { animation: none; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+        .book-front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateZ(22px); border-radius: 2px 8px 8px 2px; box-shadow: 0 0 35px rgba(255,111,168,.35); }
+        .book-spine, .book-pages { position: absolute; top: 0; height: 100%; width: 44px; }
+        .book-spine { left: -22px; transform: rotateY(-90deg); background: linear-gradient(90deg,#16112e,#ff6fa8); display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font: 700 13px 'Space Grotesk',sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+        .book-pages { right: -21px; top: 1%; height: 98%; transform: rotateY(90deg); background: repeating-linear-gradient(90deg,#f4efe2 0 2px,#bfb8a6 2px 3px); }
+        .book-shadow { height: 18px; margin: 22px 20px 0; border-radius: 50%; background: rgba(255,111,168,.45); filter: blur(14px); animation: shade 6s ease-in-out infinite; }
+        @keyframes float { 50% { transform: translateY(-14px); } }
+        @keyframes swing { 0%,100% { transform: rotateY(-28deg) rotateX(4deg); } 50% { transform: rotateY(24deg) rotateX(-2deg); } }
+        @keyframes shade { 50% { transform: scale(.82); opacity: .6; } }
+
+        /* ===== AESTHETIC THEME: dreamy neon ===== */
+        .halftone-bg { background: linear-gradient(160deg,#0d0a1f 0%,#1b1038 55%,#2a1240 100%) fixed !important; }
+        body::before { content:''; position: fixed; inset: -20%; z-index: -2; pointer-events: none; filter: blur(60px);
+            background: radial-gradient(circle at 20% 25%, rgba(255,111,168,.28), transparent 35%), radial-gradient(circle at 80% 20%, rgba(125,243,255,.2), transparent 35%), radial-gradient(circle at 60% 85%, rgba(168,130,255,.28), transparent 40%);
+            animation: aurora 22s ease-in-out infinite alternate; }
+        @keyframes aurora { to { transform: translate3d(4%,-3%,0) rotate(8deg) scale(1.1); } }
+        .glass-panel { background: rgba(32,26,61,.55) !important; backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.14) !important; }
+        header.glass-panel { background: rgba(13,10,31,.6) !important; }
+        .manga-card { border-radius: 24px !important; box-shadow: 0 10px 30px -14px rgba(168,130,255,.5); }
+        .manga-card img { filter: saturate(1.08); }
+        .manga-card h3 { letter-spacing: .02em; }
+        .card-wrap, .manga-card { --r: 24px; }
+        .store-note { border-radius: 999px; border-color: rgba(255,255,255,.25); background: linear-gradient(90deg,rgba(255,111,168,.18),rgba(168,130,255,.18),rgba(125,243,255,.18)); backdrop-filter: blur(14px); box-shadow: 0 0 40px rgba(168,130,255,.3); }
+        .store-note p { letter-spacing: .3em; font-weight: 500; }
+        .section-title h3 { font-weight: 500; letter-spacing: .3em; border-left: 0; padding-left: 0; text-shadow: 0 0 18px rgba(255,111,168,.7); }
+        .section-title h3::before { content: '✦ '; color: #ff6fa8; }
+        #heroSection { border-radius: 32px; border-color: rgba(255,255,255,.16); background: rgba(22,17,46,.55); backdrop-filter: blur(10px); }
+        h1.font-display { font-weight: 700 !important; letter-spacing: .12em !important; background: linear-gradient(90deg,#fff,#ffc2dc 50%,#c9b6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        button, select, input { transition: all .25s ease; }
+        .discord-btn { border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#ff6fa8,#a882ff); }
+        @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+        /* Volume picker */
+        .qv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; max-height: 150px; overflow-y: auto; padding: 4px 4px 4px 0; }
+        .qv-vol { padding: 6px 0; border-radius: 10px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #cbd5e1; }
+        .qv-vol:hover { border-color: #7df3ff; color: #fff; }
+        .qv-vol.active { background: #ff6fa8; border-color: #ff6fa8; color: #fff; box-shadow: 0 0 14px rgba(255,111,168,.6); }
+
+        /* Genre Sections */
+        .section-title { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+        .section-title h3 { font: 700 20px 'Space Grotesk',sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #fff; border-left: 4px solid #ff6fa8; padding-left: 10px; }
+        .section-title::after { content: ''; flex: 1; height: 1px; order: 1; background: linear-gradient(90deg,rgba(255,111,168,.6),transparent); }
+        .section-title span { order: 2; font-size: 12px; color: #94a3b8; }
+
+        /* Discord & Admin */
+        .support-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 16px 0; color: #cbd5e1; font-size: 14px; }
+        .discord-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 14px; background: #5865f2; color: #fff; font-weight: 700; box-shadow: 0 6px 0 #3c45a5, 0 0 28px rgba(88,101,242,.5); transition: transform .15s, box-shadow .15s; }
+        .discord-btn:hover { transform: translateY(-2px); }
+        .discord-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #3c45a5; }
+        #adminModal { --ad-accent: #ff6fa8; --ad-bg: #16112e; --ad-text: #ece9f8; --ad-on: #fff; position: fixed; inset: 0; z-index: 45; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.82); }
+        #adminModal.open { display: flex; }
+        .admin-card { position: relative; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 26px 20px; border-radius: 20px; background: var(--ad-bg); border: 1px solid var(--ad-accent); color: var(--ad-text); font-size: 13px; box-shadow: 0 0 46px color-mix(in srgb, var(--ad-accent) 35%, transparent); transition: background .3s, border-color .3s; }
+        .admin-card h3 { font: 700 20px 'Space Grotesk',sans-serif; color: var(--ad-text); }
+        .admin-card h4 { margin: 18px 0 8px; font-weight: 700; color: var(--ad-accent); }
+        .admin-card label { display: block; margin-top: 12px; }
+        .admin-card input, .admin-card select { width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ad-bg) 75%, var(--ad-text) 12%); border: 1px solid color-mix(in srgb, var(--ad-text) 25%, transparent); color: var(--ad-text); }
+        .admin-card input[type=color] { height: 38px; padding: 2px; cursor: pointer; }
+        .admin-card input.low { border-color: #ff4d6d; background: rgba(255,77,109,.16); }
+        .admin-btn { margin-top: 10px; padding: 9px 18px; border-radius: 10px; background: var(--ad-accent); color: var(--ad-on); font-weight: 700; }
+        .admin-ghost { margin-left: auto; margin-right: 34px; padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--ad-text) 35%, transparent); border-radius: 8px; }
+        .admin-close { position: absolute; top: 14px; right: 14px; color: color-mix(in srgb, var(--ad-text) 60%, transparent); }
+        .admin-head { display: flex; align-items: center; gap: 12px; }
+        .admin-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 20px; background: var(--ad-accent); color: var(--ad-on); }
+        .admin-tabs { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+        .admin-tabs button { padding: 7px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ad-text) 25%, transparent); font-weight: 600; }
+        .admin-tabs button.on { background: var(--ad-accent); border-color: var(--ad-accent); color: var(--ad-on); }
+        .admin-note { margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ad-accent) 14%, transparent); }
+        .admin-error { min-height: 18px; margin-top: 8px; color: #ff6b8e; }
+        .admin-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+        .admin-row .admin-btn { margin-top: 4px; }
+        .admin-scroll { max-height: 240px; overflow: auto; }
+        .admin-scroll.tall { max-height: 320px; }
+        .admin-card table { width: 100%; min-width: 360px; text-align: left; }
+        .admin-card th { position: sticky; top: 0; background: var(--ad-bg); }
+        .admin-card td, .admin-card th { padding: 2px 4px; }
+        .admin-order { padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--ad-text) 18%, transparent); }
+        .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+        .swatch { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; border: 2px solid; font-weight: 600; }
+        .swatch i { width: 16px; height: 16px; border-radius: 50%; }
+        .qv-vol.out { opacity: .35; text-decoration: line-through; }
+
+
+        /* ===== Admin dashboard v2 ===== */
+        .admin-card { max-width: 440px; }
+        .admin-card.wide { max-width: 1020px; padding: 0; overflow: hidden; background: radial-gradient(circle at 85% -10%, color-mix(in srgb, var(--ad-accent) 28%, transparent), transparent 45%), var(--ad-bg); }
+        .admin-card.wide .admin-close { z-index: 2; }
+        .admin-shell { display: grid; grid-template-columns: 210px 1fr; min-height: 560px; max-height: 88vh; }
+        .admin-side { display: flex; flex-direction: column; gap: 16px; padding: 22px 14px; background: color-mix(in srgb, var(--ad-bg) 70%, black); border-right: 1px solid color-mix(in srgb, var(--ad-accent) 30%, transparent); }
+        .admin-side .admin-tabs { flex-direction: column; margin: 0; gap: 4px; }
+        .admin-side .admin-tabs button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border-radius: 12px; border: 0; padding: 10px 12px; color: var(--ad-text); }
+        .admin-side .admin-tabs button:hover { background: color-mix(in srgb, var(--ad-accent) 15%, transparent); }
+        .admin-side .admin-tabs button.on { background: var(--ad-accent); color: var(--ad-on); box-shadow: 0 6px 18px color-mix(in srgb, var(--ad-accent) 45%, transparent); }
+        .admin-side .admin-ghost { margin: auto 0 0; width: 100%; }
+        .admin-main { padding: 24px 22px; overflow-y: auto; max-height: 88vh; }
+        .admin-hello h2 { font: 700 24px 'Space Grotesk',sans-serif; color: var(--ad-text); }
+        .admin-hello small { opacity: .65; }
+        .admin-pane { animation: paneIn .35s ease; }
+        @keyframes paneIn { from { opacity: 0; transform: translateY(10px); } }
+        .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+        .kpi { position: relative; padding: 16px; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--ad-accent) 24%, transparent), color-mix(in srgb, var(--ad-accent) 4%, transparent)); border: 1px solid color-mix(in srgb, var(--ad-accent) 45%, transparent); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .15s; animation: kpiIn .6s cubic-bezier(.22,1,.36,1) backwards; }
+        @keyframes kpiIn { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+        .kpi em { position: absolute; right: 12px; top: 10px; font-style: normal; font-size: 22px; opacity: .9; }
+        .kpi b { display: block; font: 700 clamp(20px, 3vw, 28px) 'Space Grotesk',sans-serif; color: var(--ad-text); }
+        .kpi small { opacity: .7; }
+        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .panel { padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--ad-bg) 70%, var(--ad-text) 8%); border: 1px solid color-mix(in srgb, var(--ad-text) 14%, transparent); }
+        .panel.wide2 { grid-column: 1 / -1; }
+        .panel h4 { margin: 0 0 10px; }
+        .chart { display: block; width: 100%; height: auto; max-height: 190px; color: var(--ad-text); }
+        .bar { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.22,1,.36,1) backwards; }
+        @keyframes grow { from { transform: scaleY(0); } }
+        .empty { opacity: .6; padding: 8px 0; }
+        .hbar { position: relative; display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; }
+        .hbar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hbar i { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--ad-accent), color-mix(in srgb, var(--ad-accent) 40%, white)); animation: widen .8s ease backwards; }
+        .hbar i.warn { background: linear-gradient(90deg, #ff9a4d, #ff4d6d); }
+        .hbar b { text-align: right; }
+        @keyframes widen { from { width: 0 !important; } }
+        .health { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+        .alert-row { display: flex; justify-content: space-between; width: 100%; padding: 7px 8px; border-radius: 10px; text-align: left; font-size: 12px; }
+        .alert-row:hover { background: color-mix(in srgb, var(--ad-accent) 16%, transparent); }
+        .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        @media (max-width: 760px) {
+            .admin-shell { grid-template-columns: 1fr; }
+            .admin-side { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 44px 10px 12px; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--ad-accent) 30%, transparent); }
+            .admin-side .admin-head { width: 100%; }
+            .admin-side .admin-tabs { flex-direction: row; flex-wrap: wrap; }
+            .admin-side .admin-tabs button { width: auto; padding: 7px 11px; }
+            .admin-side .admin-ghost { width: auto; margin: 0 0 0 auto; }
+            .admin-main { padding: 16px 14px; max-height: none; }
+            .admin-shell { max-height: 86vh; overflow-y: auto; }
+            .kpis { grid-template-columns: 1fr 1fr; }
+            .kpi { padding: 14px 12px; }
+            .kpi b { font-size: 17px; }
+            .kpi em { font-size: 16px; top: 8px; right: 8px; opacity: .6; }
+            .dash-grid, .health { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) { .kpi, .bar, .hbar i, .admin-pane { animation: none; } }
+
+        #accountModal { --ad-accent: #ff6fa8; --ad-bg: #16112e; --ad-text: #ece9f8; --ad-on: #fff; position: fixed; inset: 0; z-index: 46; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.82); }
+        #accountModal.open { display: flex; }
+
+        /* Phones: cart scrolls as one panel; toasts go to the top */
+        @media (max-width: 640px) {
+            #cartOverlay .drawer-enter { overflow-y: auto; }
+            #cartItemsContainer { flex: none; overflow: visible; min-height: 90px; }
+            #toastContainer { top: 12px !important; bottom: auto !important; left: 12px !important; right: 12px !important; max-width: none !important; width: auto !important; }
+        }
+
+        /* Emoji stand-ins if the icon font can't load */
+        .no-fa [class*="fa-"]::before { font-family: system-ui, sans-serif; font-style: normal; font-weight: 400; }
+        .no-fa .fa-solid.fa-heart::before { content: '♥'; }
+        .no-fa .fa-regular.fa-heart::before { content: '♡'; }
+        .no-fa .fa-xmark::before { content: '✕'; }
+        .no-fa .fa-star::before { content: '★'; }
+        .no-fa .fa-magnifying-glass::before { content: '🔍'; }
+        .no-fa .fa-bag-shopping::before { content: '🛒'; }
+        .no-fa .fa-user-shield::before { content: '🛡'; }
+        .no-fa .fa-trash-can::before { content: '🗑'; }
+        .no-fa .fa-tags::before { content: '🏷'; }
+        .no-fa .fa-ghost::before { content: '👻'; }
+        .no-fa .fa-gem::before { content: '💎'; }
+        .no-fa .fa-discord::before { content: '💬'; }
+        .no-fa .fa-dice::before { content: '🎲'; }
+        .no-fa .fa-circle-user::before { content: '👤'; }
+        .no-fa .fa-circle-check::before { content: '✔'; }
+        .no-fa .fa-check::before { content: '✔'; }
+        .no-fa .fa-cart-plus::before { content: '🛒'; }
+        .no-fa .fa-box-open::before { content: '📦'; }
+        .no-fa .fa-bolt::before { content: '⚡'; }
+        .no-fa .fa-arrow-right::before { content: '→'; }
+        
+        /* Narrow phones: compact top bar so every button stays on screen */
+        @media (max-width: 480px) {
+            header .h-18 { gap: 8px; }
+            header a.group { gap: 8px; }
+            header a.group .font-display { font-size: 15px; letter-spacing: .03em; }
+            header a.group p.font-jp { display: none; }
+            header a.group > div:first-child { width: 34px; height: 34px; }
+            header .h-18 > div:last-child { gap: 6px; }
+        }
+        @media (max-width: 380px) {
+            header a.group .font-display { font-size: 13px; }
+            header a.group > div:first-child { display: none; }
+        }
+
+        /* Tablets: icon-only top bar buttons so nothing overflows */
+        @media (min-width: 481px) and (max-width: 1023px) {
+            header span.sm\:inline { display: none; }
+            header .h-18 button { padding: 10px; }
+        }
+        @media (max-width: 360px) {
+            header .h-18 > div:last-child { gap: 4px; }
+            header .h-18 button { padding: 8px; }
+        }
+
+        /* ===== Admin dashboard: XL size ===== */
+        @media (min-width: 761px) {
+            #adminModal { padding: 14px; }
+            .admin-card.wide { max-width: min(1600px, 98vw); font-size: 15px; border-radius: 26px; }
+            .admin-card.wide .admin-shell { grid-template-columns: 260px 1fr; height: min(95vh, 1000px); max-height: none; min-height: 0; }
+            .admin-card.wide .admin-side { padding: 30px 18px; gap: 20px; }
+            .admin-card.wide .admin-avatar { width: 56px; height: 56px; font-size: 24px; }
+            .admin-card.wide .admin-head h3 { font-size: 22px; }
+            .admin-card.wide .admin-side .admin-tabs button { font-size: 16px; padding: 14px 16px; border-radius: 14px; }
+            .admin-card.wide .admin-main { max-height: none; padding: 34px 40px; }
+            .admin-card.wide .admin-hello h2 { font-size: 34px; }
+            .admin-card.wide .admin-hello small { font-size: 15px; }
+            .admin-card.wide .kpis { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 26px 0; }
+            .admin-card.wide .kpi { padding: 24px 22px; border-radius: 22px; }
+            .admin-card.wide .kpi b { font-size: clamp(28px, 2.6vw, 40px); }
+            .admin-card.wide .kpi small { font-size: 14px; }
+            .admin-card.wide .kpi em { font-size: 30px; top: 16px; right: 18px; }
+            .admin-card.wide .dash-grid { gap: 18px; }
+            .admin-card.wide .panel { padding: 22px 24px; border-radius: 20px; }
+            .admin-card.wide .panel h4 { font-size: 17px; margin-bottom: 14px; }
+            .admin-card.wide .chart { max-height: 300px; }
+            .admin-card.wide .hbar { grid-template-columns: 150px 1fr 64px; font-size: 14px; margin: 10px 0; }
+            .admin-card.wide .hbar i { height: 11px; }
+            .admin-card.wide .alert-row { font-size: 14px; padding: 10px 12px; }
+            .admin-card.wide .admin-scroll { max-height: 56vh; }
+            .admin-card.wide .admin-scroll.tall { max-height: 62vh; }
+            .admin-card.wide input, .admin-card.wide select { padding: 11px 13px; font-size: 15px; border-radius: 10px; }
+            .admin-card.wide .admin-btn { padding: 12px 24px; font-size: 15px; border-radius: 12px; }
+            .admin-card.wide table { font-size: 15px; }
+            .admin-card.wide td, .admin-card.wide th { padding: 5px 8px; }
+            .admin-card.wide .admin-order { padding: 12px 0; font-size: 15px; }
+            .admin-card.wide .swatches { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .admin-card.wide .swatch { padding: 16px; font-size: 16px; }
+            .admin-card.wide .admin-note { font-size: 14px; padding: 12px 14px; }
+        }
+
+        /* XL admin: fit height, keep numbers clear of icons */
+        .admin-card.wide { max-height: 97vh; }
+        @media (min-width: 761px) {
+            .admin-card.wide .kpi b { padding-right: 44px; font-size: clamp(24px, 2.2vw, 34px); white-space: nowrap; }
+            .admin-card.wide .admin-shell { height: min(96vh, 1000px); }
+        }
+
+        @media (min-width: 761px) {
+            .admin-card.wide .kpis { grid-template-columns: repeat(3, 1fr); }
+            .admin-card.wide .kpi b { padding-right: 52px; font-size: clamp(24px, 2.3vw, 36px); }
+            .admin-card.wide .kpi em { font-size: 28px; }
+        }
+
+        @media (max-width: 430px) {
+            header .h-18 > div:last-child { gap: 5px; }
+            header .h-18 button { padding: 8px; }
+            header a.group .font-display { font-size: 14px; }
+        }
+
+        @media (max-width: 340px) {
+            header .h-18 { gap: 4px; }
+            header .h-18 > div:last-child { gap: 3px; }
+            header .h-18 button { padding: 6px; }
+            header a.group .font-display { font-size: 12px; }
+        }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+        .chip { padding: 5px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ad-text) 25%, transparent); }
+        .chip.on { border-color: #4ade80; background: rgba(74,222,128,.14); }
+        .admin-card code { padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--ad-text) 14%, transparent); }
+
+        /* Store Note */
+        .store-note { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 24px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,111,168,.45); background: rgba(18,18,26,.85); box-shadow: 0 10px 0 -4px rgba(255,111,168,.25), 0 0 30px rgba(255,111,168,.25); }
+        .store-note p { font: 700 clamp(18px,4.5vw,30px) 'Space Grotesk',sans-serif; letter-spacing: .06em; text-transform: uppercase; text-align: center; background: linear-gradient(90deg,#fff,#7df3ff,#ff6fa8,#fff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
+        @keyframes shimmer { to { background-position: -300% 0; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card-wrap, .book, .book-float, .book-shadow, .store-note p, .animate-glow { animation: none; }
+            .book { transform: rotateY(-20deg); }
+        }
+
+        /* Animations */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        .animate-glow {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .drawer-enter {
+            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-enter {
+            animation: fadeUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="halftone-bg text-slate-100 font-sans antialiased selection:bg-crimson selection:text-white min-h-screen flex flex-col">
+
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-crimson to-purple-800 flex items-center justify-center shadow-neon-crimson border border-white/20 group-hover:scale-105 transition-transform">
+                        <span class="font-jp font-black text-xl text-white">衝</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-bold text-xl tracking-wider text-white">MANGA</span>
+                            <span class="font-display font-bold text-xl tracking-wider text-crimson">CLASH</span>
+                        </div>
+                        <p class="text-[10px] font-jp tracking-[0.25em] text-slate-400 -mt-1">漫画クラッシュ • STORE</p>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop & Tablet) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputDesktop"
+                        placeholder="Search One Piece, Jujutsu Kaisen, Berserk..." 
+                        class="w-full bg-obsidian/90 border border-white/10 focus:border-cyan focus:ring-1 focus:ring-cyan rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                        oninput="handleSearch(this.value)"
+                    >
+                    <button id="clearSearchDesktop" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Action Buttons (Wishlist & Cart) -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Customer Account -->
+                    <button type="button" onclick="toggleAccount(true)" title="My account" aria-label="My account"
+                        class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan transition-all flex items-center gap-2 max-w-[150px]">
+                        <i class="fa-solid fa-circle-user text-base"></i>
+                        <span id="acctBtnLabel" class="hidden sm:inline text-xs font-medium truncate">Log in</span>
+                    </button>
+
+                    <!-- Admin Login -->
+                    <button type="button" onclick="toggleAdmin(true)" title="Admin login" aria-label="Admin login"
+                        class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield text-base"></i>
+                        <span class="hidden sm:inline text-xs font-medium">Admin</span>
+                    </button>
+
+                    <!-- Wishlist Filter Toggle -->
+                    <button 
+                        id="wishlistToggleBtn"
+                        onclick="toggleWishlistFilter()"
+                        class="relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-slate-300 hover:text-crimson transition-all flex items-center gap-2"
+                        title="Saved Wishlist"
+                    >
+                        <i id="wishlistHeaderIcon" class="fa-regular fa-heart text-base"></i>
+                        <span class="hidden sm:inline text-xs font-medium">Wishlist</span>
+                        <span id="wishlistBadge" class="hidden bg-crimson text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Shopping Cart Trigger -->
+                    <button 
+                        onclick="toggleCart(true)"
+                        class="relative p-2.5 sm:px-4 sm:py-2 rounded-xl bg-crimson hover:bg-crimson/90 text-white font-medium text-sm shadow-neon-crimson transition-all flex items-center gap-2 active:scale-95"
+                    >
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cartCountBadge" class="bg-obsidian text-cyan border border-cyan/40 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        placeholder="Search your favourite manga…" 
+                        class="w-full bg-obsidian/90 border border-white/10 focus:border-cyan rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 outline-none"
+                        oninput="handleSearch(this.value)"
+                    >
+                </div>
+            </div>
+
+            <!-- Series Filter Bar -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/5" id="genreFilterContainer">
+                <!-- Series pills populated by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
+
+        <!-- Store Note -->
+        <div class="store-note">
+            <i class="fa-solid fa-gem text-cyan"></i>
+            <p>Best Quality <span>•</span> Low Price</p>
+            <i class="fa-solid fa-tags text-crimson"></i>
+        </div>
+
+        <!-- Interactive Series Spotlight Hero Section -->
+        <section id="heroSection" class="relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 mb-10 shadow-2xl">
+            <!-- Decorative Glow Orbs -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-crimson/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute inset-0 halftone-overlay opacity-40 pointer-events-none"></div>
+
+            <!-- Top Series Switcher Tabs inside Hero -->
+            <div class="relative z-10 border-b border-white/10 bg-obsidian/60 px-4 sm:px-8 py-3 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400 shrink-0 hidden sm:inline">
+                    <i class="fa-solid fa-bolt text-amber-400 mr-1.5"></i>Start here:
+                </span>
+                <div class="flex items-center gap-2" id="heroTabsContainer">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div id="heroContentContainer" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 items-center">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Catalog Header & Sorting -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <div class="flex items-center gap-2.5">
+                    <h2 id="catalogHeading" class="font-display text-2xl font-bold text-white tracking-wide">ALL MANGA</h2>
+                    <span class="font-jp text-xs text-crimson border border-crimson/30 bg-crimson/10 px-2 py-0.5 rounded">漫画一覧</span>
+                </div>
+                <p id="resultsCountText" class="text-slate-400 text-xs sm:text-sm mt-1">Pick a series, then pick your volume</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <select id="seriesSelect" onchange="selectGenre(this.value)" aria-label="Choose a series" class="min-w-0 bg-charcoal border border-white/10 text-slate-200 text-xs sm:text-sm rounded-xl px-3.5 py-2 outline-none focus:border-cyan cursor-pointer"></select>
+                <label for="sortSelect" class="text-xs text-slate-400 whitespace-nowrap">Sort by:</label>
+                <select 
+                    id="sortSelect" 
+                    onchange="handleSort(this.value)"
+                    class="bg-charcoal border border-white/10 text-slate-200 text-xs sm:text-sm rounded-xl px-3.5 py-2 outline-none focus:border-cyan cursor-pointer"
+                >
+                    <option value="featured">Recommended</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Manga Catalog Grid -->
+        <div id="mangaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product cards injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden py-20 text-center glass-panel rounded-2xl border border-white/10 my-6">
+            <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 text-crimson text-2xl">
+                <i class="fa-solid fa-ghost"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Hmm, nothing matches that</h3>
+            <p class="text-slate-400 text-sm max-w-md mx-auto mb-6">Try a different spelling, pick another genre, or clear your filters and start fresh.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson/90 text-white text-sm font-medium transition-all">
+                🔄 Reset All Filters
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-charcoal/90 mt-16">
+        <div class="support-bar">
+            <p>Questions about an order? Come say hi on Discord 👋</p>
+            <button type="button" class="discord-btn" onclick="openDiscord()"><i class="fa-brands fa-discord"></i> Discord Support</button>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-lg text-white">MANGA <span class="text-crimson">CLASH</span></span>
+                        <span class="font-jp text-xs text-slate-500">漫画クラッシュ</span>
+                    </div>
+                    <p class="text-slate-400 text-xs mt-2 max-w-xs leading-relaxed">
+                        Manga for every kind of fan, at prices that don't hurt. Choose your volumes and we'll deliver them to your door anywhere in India.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-6 text-xs text-slate-400 md:justify-center">
+                    <a href="#heroSection" class="hover:text-cyan transition-colors">Shop all</a>
+                    <a href="#mangaGrid" class="hover:text-cyan transition-colors">Hardcovers</a>
+                    <span>🚚 Free delivery above ₹999 • Cash on Delivery</span>
+                    <button onclick="toggleCart(true)" class="hover:text-cyan transition-colors">🛒 View Cart</button>
+                    <button onclick="toggleAdmin(true)" class="hover:text-cyan transition-colors">🛡️ Admin</button>
+                </div>
+                <div class="flex items-center md:justify-end gap-3">
+                    <span class="text-xs text-slate-500 font-jp">© 2026 MANGA CLASH</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Product Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-3xl glass-panel rounded-2xl border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <button 
+                onclick="closeQuickView()" 
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-obsidian/80 hover:bg-crimson text-slate-300 hover:text-white border border-white/15 flex items-center justify-center transition-colors"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="quickViewContent" class="overflow-y-auto p-6 sm:p-8">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Out Shopping Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-charcoal border-l border-white/15 shadow-2xl flex flex-col drawer-enter">
+            
+            <div class="p-5 border-b border-white/10 flex items-center justify-between bg-obsidian/60">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-crimson text-lg"></i>
+                    <h3 class="font-display font-bold text-lg text-white tracking-wide">YOUR CART</h3>
+                    <span id="drawerCartCount" class="text-xs bg-white/10 text-cyan px-2 py-0.5 rounded-full font-mono">0</span>
+                </div>
+                <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="px-5 py-3 bg-surface/80 border-b border-white/5">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span id="shippingMsg" class="text-slate-300 font-medium">Add ₹999 more and delivery is free</span>
+                    <span id="shippingPercent" class="text-cyan font-mono font-bold">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
+                    <div id="shippingBar" class="h-full bg-gradient-to-r from-crimson to-cyan transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Items rendered via JS -->
+            </div>
+
+            <div id="cartFooter" class="p-5 border-t border-white/10 bg-obsidian/90 space-y-4">
+                <div>
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="promoInput" 
+                            placeholder="Promo code (try CLASH10)" 
+                            class="flex-1 bg-charcoal border border-white/10 focus:border-cyan rounded-xl px-3.5 py-2 text-xs text-white uppercase tracking-wider outline-none"
+                        >
+                        <button 
+                            onclick="applyPromoCode()"
+                            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-cyan hover:text-obsidian text-white text-xs font-bold transition-colors"
+                        >
+                            🏷️ Apply
+                        </button>
+                    </div>
+                    <p id="promoFeedback" class="text-[11px] mt-1.5 hidden"></p>
+                </div>
+
+                <div class="space-y-1.5 text-xs sm:text-sm border-t border-white/10 pt-3">
+                    <div class="flex justify-between text-slate-400">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal" class="font-mono text-white">₹0</span>
+                    </div>
+                    <div id="discountRow" class="hidden flex justify-between text-cyan">
+                        <span>Promo Discount (10%)</span>
+                        <span id="cartDiscount" class="font-mono">-₹0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Delivery</span>
+                        <span id="cartShipping" class="font-mono text-white">₹49</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-white/10">
+                        <span>Total</span>
+                        <span id="cartTotal" class="font-display text-lg text-crimson">₹0</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-1 border-t border-white/10">
+                    <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Delivery Details</label>
+                    <input id="shipName" autocomplete="name" placeholder="Full name *" maxlength="80" class="w-full bg-charcoal border border-white/10 focus:border-cyan rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+                    <input id="shipPhone" type="tel" autocomplete="tel" placeholder="Phone number * (e.g. +91 98765 43210)" maxlength="20" class="w-full bg-charcoal border border-white/10 focus:border-cyan rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+                    <textarea id="shipAddress" autocomplete="street-address" rows="2" placeholder="Full address (house no, street, area) *" maxlength="250" class="w-full bg-charcoal border border-white/10 focus:border-cyan rounded-xl px-3.5 py-2 text-xs text-white outline-none"></textarea>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="shipCity" autocomplete="address-level2" placeholder="City *" maxlength="60" class="w-full bg-charcoal border border-white/10 focus:border-cyan rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+                        <input id="shipZip" autocomplete="postal-code" placeholder="PIN / ZIP code *" maxlength="12" class="w-full bg-charcoal border border-white/10 focus:border-cyan rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+                    </div>
+                    <p id="shipError" class="text-[11px] text-crimson hidden" role="alert"></p>
+                    <p id="cartAcctHint" class="text-[11px] text-slate-400"><button type="button" onclick="toggleAccount(true)" class="underline text-cyan">👤 Log in or sign up</button> to save these details for next time.</p>
+                </div>
+
+                <div class="space-y-2 pt-1 border-t border-white/10">
+                    <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Payment Method</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-crimson bg-crimson/15 text-xs text-white font-medium cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="COD" checked class="accent-crimson">
+                            <span>💵 Cash on Delivery</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-obsidian text-xs text-slate-300 font-medium cursor-pointer hover:border-white/30">
+                            <input type="radio" name="paymentMethod" value="Online" class="accent-crimson">
+                            <span>💳 UPI / Card (link sent)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button 
+                    id="checkoutBtn"
+                    onclick="processCheckout()"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-crimson to-pink-600 hover:opacity-95 text-white font-bold text-sm shadow-neon-crimson transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
+                >
+                    <span>Proceed to Checkout</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Account -->
+    <div id="accountModal" onclick="if (event.target === this) toggleAccount(false)">
+        <div class="admin-card" role="dialog" aria-label="My account">
+            <button class="admin-close" onclick="toggleAccount(false)" aria-label="Close">✕</button>
+            <div id="accountContent"></div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminModal" onclick="if (event.target === this) toggleAdmin(false)">
+        <div class="admin-card" role="dialog" aria-label="Admin panel">
+            <button class="admin-close" onclick="toggleAdmin(false)" aria-label="Close">✕</button>
+            <div id="adminContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
+
+    <script>
+        // ==========================================
+        // 1. MANGA CATALOG DATA (16+ Series with Original Cover Art)
+        // ==========================================
+        const MANGA_CATALOG = [
+            {
+                id: 1,
+                title: "One Piece, Vol. 104",
+                jpTitle: "ワンピース 104",
+                series: "One Piece",
+                genre: "Shonen",
+                author: "Eiichiro Oda",
+                price: 11.99,
+                hardcoverPrice: 24.99,
+                boxSetPrice: 149.99,
+                rating: 4.9,
+                reviews: 1420,
+                year: 2023,
+                publisher: "Shueisha / Viz",
+                badge: "Bestseller",
+                synopsis: "The climax of the Wano Country arc! Luffy unleashes Gear 5 against the terrifying might of Emperor Kaido in a battle that will rewrite the seas.",
+                pages: 200,
+                accentColor: "#ff3366"
+            },
+            {
+                id: 2,
+                title: "Jujutsu Kaisen, Vol. 22",
+                jpTitle: "呪術廻戦 22",
+                series: "Jujutsu Kaisen",
+                genre: "Dark Fantasy",
+                author: "Gege Akutami",
+                price: 10.99,
+                hardcoverPrice: 22.99,
+                boxSetPrice: 129.99,
+                rating: 4.8,
+                reviews: 980,
+                year: 2023,
+                publisher: "Shueisha / Viz",
+                badge: "Hot",
+                synopsis: "The Culling Game continues its merciless slaughter. Megumi and Yuji face ancient sorcerers in Tokyo No. 1 Colony as cursed energy reaches its absolute peak.",
+                pages: 192,
+                accentColor: "#9900ff"
+            },
+            {
+                id: 3,
+                title: "Berserk Deluxe Edition, Vol. 1",
+                jpTitle: "ベルセルク 1",
+                series: "Berserk",
+                genre: "Dark Fantasy",
+                author: "Kentaro Miura",
+                price: 49.99,
+                hardcoverPrice: 49.99,
+                boxSetPrice: 299.99,
+                rating: 5.0,
+                reviews: 2450,
+                year: 2019,
+                publisher: "Dark Horse Manga",
+                badge: "Masterpiece",
+                synopsis: "The legendary dark fantasy masterpiece in an oversized 7x10 deluxe hardcover format. Follow Guts, the Black Swordsman, through a brutal medieval nightmare.",
+                pages: 704,
+                accentColor: "#ff0044"
+            },
+            {
+                id: 4,
+                title: "Demon Slayer: Kimetsu, Vol. 23",
+                jpTitle: "鬼滅の刃 23",
+                series: "Demon Slayer",
+                genre: "Shonen",
+                author: "Koyoharu Gotouge",
+                price: 10.99,
+                hardcoverPrice: 21.99,
+                boxSetPrice: 159.99,
+                rating: 4.9,
+                reviews: 1890,
+                year: 2021,
+                publisher: "Shueisha / Viz",
+                badge: "Complete Arc",
+                synopsis: "The final battle against Muzan Kibutsuji concludes in this breathtaking volume. Tanjiro and the Hashira give everything to protect humanity's dawn.",
+                pages: 208,
+                accentColor: "#7df3ff"
+            },
+            {
+                id: 5,
+                title: "Naruto, Vol. 1",
+                jpTitle: "NARUTO―ナルト― 1",
+                series: "Naruto",
+                genre: "Shonen",
+                author: "Masashi Kishimoto",
+                price: 9.99,
+                hardcoverPrice: 19.99,
+                boxSetPrice: 189.99,
+                rating: 4.9,
+                reviews: 3100,
+                year: 2003,
+                publisher: "Shueisha / Viz",
+                badge: "Classic",
+                synopsis: "Meet Naruto Uzumaki, a mischievous ninja struggling to find his place in Hidden Leaf Village while harboring the terrifying Nine-Tailed Fox spirit.",
+                pages: 192,
+                accentColor: "#ff9900"
+            },
+            {
+                id: 6,
+                title: "Dragon Ball Super, Vol. 20",
+                jpTitle: "ドラゴンボール超 20",
+                series: "Dragon Ball",
+                genre: "Shonen",
+                author: "Akira Toriyama & Toyotarou",
+                price: 10.99,
+                hardcoverPrice: 22.99,
+                boxSetPrice: 169.99,
+                rating: 4.7,
+                reviews: 820,
+                year: 2023,
+                publisher: "Shueisha / Viz",
+                badge: "New",
+                synopsis: "Goku and Vegeta face off against new cosmic threats as Granola and the Heeter force test the absolute limits of Ultra Instinct and Ultra Ego.",
+                pages: 192,
+                accentColor: "#ffcc00"
+            },
+            {
+                id: 7,
+                title: "Spy x Family, Vol. 11",
+                jpTitle: "SPY×FAMILY 11",
+                series: "Spy x Family",
+                genre: "Slice of Life",
+                author: "Tatsuya Endo",
+                price: 10.99,
+                hardcoverPrice: 21.99,
+                boxSetPrice: 99.99,
+                rating: 4.8,
+                reviews: 1150,
+                year: 2023,
+                publisher: "Shueisha / Viz",
+                badge: "Popular",
+                synopsis: "Twilight's fake family faces high-stakes school jeopardy while Anya attempts another Stella-earning scheme involving peanuts and mind-reading antics.",
+                pages: 184,
+                accentColor: "#ff6699"
+            },
+            {
+                id: 8,
+                title: "Chainsaw Man, Vol. 14",
+                jpTitle: "チェンソーマン 14",
+                series: "Chainsaw Man",
+                genre: "Dark Fantasy",
+                author: "Tatsuki Fujimoto",
+                price: 10.99,
+                hardcoverPrice: 22.99,
+                boxSetPrice: 119.99,
+                rating: 4.8,
+                reviews: 1340,
+                year: 2023,
+                publisher: "Shueisha / Viz",
+                badge: "Hot",
+                synopsis: "Denji just wants a normal girlfriend, but the Falling Devil's appearance turns Tokyo upside down in a grotesque feast of trauma and dark humor.",
+                pages: 200,
+                accentColor: "#ff2a2a"
+            },
+            {
+                id: 9,
+                title: "Attack on Titan, Omnibus Vol. 1",
+                jpTitle: "進撃の巨人 1",
+                series: "Attack on Titan",
+                genre: "Dark Fantasy",
+                author: "Hajime Isayama",
+                price: 21.99,
+                hardcoverPrice: 34.99,
+                boxSetPrice: 199.99,
+                rating: 4.9,
+                reviews: 2890,
+                year: 2012,
+                publisher: "Kodansha Comics",
+                badge: "Masterpiece",
+                synopsis: "Humanity lives inside cities surrounded by enormous walls due to the Titans, gigantic humanoid creatures who devour humans seemingly without reason.",
+                pages: 384,
+                accentColor: "#885533"
+            },
+            {
+                id: 10,
+                title: "My Hero Academia, Vol. 37",
+                jpTitle: "僕のヒーローアカデミア 37",
+                series: "My Hero Academia",
+                genre: "Shonen",
+                author: "Kohei Horikoshi",
+                price: 10.99,
+                hardcoverPrice: 22.99,
+                boxSetPrice: 179.99,
+                rating: 4.7,
+                reviews: 950,
+                year: 2023,
+                publisher: "Shueisha / Viz",
+                badge: "Bestseller",
+                synopsis: "The final war between heroes and villains reaches cataclysmic proportions as Deku confronts Shigaraki in floating UA high fortress.",
+                pages: 192,
+                accentColor: "#00ffcc"
+            },
+            {
+                id: 11,
+                title: "Bleach, Vol. 1 (Collector's Ed)",
+                jpTitle: "BLEACH 1",
+                series: "Bleach",
+                genre: "Shonen",
+                author: "Tite Kubo",
+                price: 14.99,
+                hardcoverPrice: 27.99,
+                boxSetPrice: 219.99,
+                rating: 4.8,
+                reviews: 1760,
+                year: 2004,
+                publisher: "Shueisha / Viz",
+                badge: "Classic",
+                synopsis: "Ichigo Kurosaki has the ability to see ghosts. When he meets Rukia Kuchiki, a Soul Reaper, his life changes forever as hollows attack.",
+                pages: 200,
+                accentColor: "#ffffff"
+            },
+            {
+                id: 12,
+                title: "Hunter x Hunter, Vol. 37",
+                jpTitle: "HUNTER×HUNTER 37",
+                series: "Hunter x Hunter",
+                genre: "Shonen",
+                author: "Yoshihiro Togashi",
+                price: 10.99,
+                hardcoverPrice: 22.99,
+                boxSetPrice: 159.99,
+                rating: 4.9,
+                reviews: 1120,
+                year: 2022,
+                publisher: "Shueisha / Viz",
+                badge: "Popular",
+                synopsis: "The Succession Contest on the Black Whale luxury liner heats up as the Phantom Troupe hunts Hisoka amidst political mafias.",
+                pages: 208,
+                accentColor: "#00aa55"
+            },
+            {
+                id: 13,
+                title: "Tokyo Revengers, Omnibus 1",
+                jpTitle: "東京卍リベンジャーズ 1",
+                series: "Tokyo Revengers",
+                genre: "Action",
+                author: "Ken Wakui",
+                price: 22.99,
+                hardcoverPrice: 36.99,
+                boxSetPrice: 139.99,
+                rating: 4.7,
+                reviews: 840,
+                year: 2021,
+                publisher: "Kodansha",
+                badge: "Hot",
+                synopsis: "Takemichi Hanagaki travels 12 years back in time to middle school to save his ex-girlfriend from the ruthless Tokyo Manji gang.",
+                pages: 392,
+                accentColor: "#ff5500"
+            },
+            {
+                id: 14,
+                title: "Blue Lock, Vol. 1",
+                jpTitle: "ブルーロック 1",
+                series: "Blue Lock",
+                genre: "Sports",
+                author: "Muneyuki Kaneshiro & Yusuke Nomura",
+                price: 12.99,
+                hardcoverPrice: 24.99,
+                boxSetPrice: 129.99,
+                rating: 4.9,
+                reviews: 1450,
+                year: 2021,
+                publisher: "Kodansha",
+                badge: "Bestseller",
+                synopsis: "After a disastrous defeat at the 2018 World Cup, Japan's team rallies to create Blue Lock—a radical training facility designed to forge the world's most egoistic striker.",
+                pages: 200,
+                accentColor: "#0088ff"
+            },
+            {
+                id: 15,
+                title: "Oshi no Ko, Vol. 1",
+                jpTitle: "【推しの子】 1",
+                series: "Oshi no Ko",
+                genre: "Drama",
+                author: "Aka Akasaka & Mengo Yokoyari",
+                price: 13.99,
+                hardcoverPrice: 26.99,
+                boxSetPrice: 109.99,
+                rating: 4.9,
+                reviews: 1620,
+                year: 2020,
+                publisher: "Shueisha / Viz",
+                badge: "Award Winner",
+                synopsis: "Gorou is a gynecologist and idol fan who is murdered and reincarnated as Aquamarine Hoshino, the newborn son of his favorite idol Ai Hoshino.",
+                pages: 192,
+                accentColor: "#ff66cc"
+            },
+            {
+                id: 16,
+                title: "Fullmetal Alchemist, Vol. 1",
+                jpTitle: "鋼の錬金術師 1",
+                series: "Fullmetal Alchemist",
+                genre: "Shonen",
+                author: "Hiromu Arakawa",
+                price: 11.99,
+                hardcoverPrice: 24.99,
+                boxSetPrice: 199.99,
+                rating: 5.0,
+                reviews: 3890,
+                year: 2005,
+                publisher: "Viz Media",
+                badge: "Masterpiece",
+                synopsis: "Alchemists Edward and Alphonse Elric search for the legendary Philosopher's Stone to restore their bodies after a catastrophic transmutation ritual.",
+                pages: 192,
+                accentColor: "#cc9900"
+            }
+        ];
+
+        // ===== VOLUMES & INR PRICING =====
+        // [total volumes, status, paperback ₹, hardcover ₹] per series. Edit the numbers here as new volumes release.
+        const SERIES_INFO = {
+            "One Piece": [115, "Ongoing", 449, 899], "Jujutsu Kaisen": [30, "Complete", 399, 799],
+            "Berserk": [43, "Ongoing", 599, 1199], "Demon Slayer": [23, "Complete", 399, 799],
+            "Naruto": [72, "Complete", 349, 699], "Dragon Ball": [24, "Ongoing", 399, 799],
+            "Spy x Family": [16, "Ongoing", 399, 799], "Chainsaw Man": [22, "Ongoing", 399, 799],
+            "Attack on Titan": [34, "Complete", 449, 899], "My Hero Academia": [42, "Complete", 399, 799],
+            "Bleach": [74, "Complete", 349, 699], "Hunter x Hunter": [38, "Ongoing", 399, 799],
+            "Tokyo Revengers": [31, "Complete", 399, 799], "Blue Lock": [38, "Ongoing", 399, 799],
+            "Oshi no Ko": [16, "Complete", 449, 899], "Fullmetal Alchemist": [27, "Complete", 399, 799]
+        };
+        MANGA_CATALOG.forEach(m => {
+            const [vols, status, pb, hc] = SERIES_INFO[m.series];
+            Object.assign(m, { volumes: vols, status, price: pb, hardcoverPrice: hc, boxSetPrice: Math.round(vols * pb * 0.8 / 10) * 10 });
+        });
+        const inr = n => '₹' + (Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        const cartTitle = (item, format, vol) => format === 'Full Box Set' ? `${item.series} — Complete Set (${item.volumes} vols)` : `${item.series}, Vol. ${vol || 1}`;
+
+        // ===== ORIGINAL ANIMATED COVER ART =====
+        // To use your own product photo for a book, add  photo: "images/name.jpg"  to its catalog entry.
+        const ART = {
+            1:['sea','#2b1055','#ff7a59','#ffe08a'], 2:['gate','#05010f','#4b1486','#b66bff'],
+            3:['castle','#0b0206','#6d0b1e','#ff3355'], 4:['peaks','#020b1f','#0f5a7a','#bff6ff'],
+            5:['pagoda','#3a1202','#e8701a','#ffd9a0'], 6:['storm','#14063a','#c98200','#fff27a'],
+            7:['city','#241046','#e0527f','#ffd1dc'], 8:['rain','#0a0508','#5c0a12','#ff4040'],
+            9:['forest','#0d0f0e','#6b5a45','#e8d9bd'], 10:['burst','#022b3a','#00a88a','#d6fff2'],
+            11:['bamboo','#05070c','#4a5670','#ffffff'], 12:['jungle','#01140d','#0b6b3a','#c8ff7a'],
+            13:['road','#1c0b2e','#ff5a1f','#ffd27a'], 14:['stadium','#010816','#0b4fb3','#9fe0ff'],
+            15:['stage','#18032b','#b0207f','#ffc4f0'], 16:['gears','#140c02','#7a5200','#ffd35c']
+        };
+
+        function seeded(n) { return () => (n = (n * 16807) % 2147483647) / 2147483647; }
+
+        function sceneShapes(type, glow, r) {
+            const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+            const ink = '#05050a';
+            const orb = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${s * 1.7}" fill="${glow}" opacity=".18"><animate attributeName="r" values="${s * 1.5};${s * 2};${s * 1.5}" dur="5s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="${s}" fill="${glow}" opacity=".95"/>`;
+            const drift = (n, color, dy, shape) => many(n, () => {
+                const x = r() * 400, y = r() * 600, d = (4 + r() * 6).toFixed(1);
+                return `<g>${shape(x, y, color)}<animateTransform attributeName="transform" type="translate" values="0 0;${(r() * 40 - 20).toFixed(0)} ${dy}" dur="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${d}s" repeatCount="indefinite"/></g>`;
+            });
+            const dot = (x, y, c) => `<circle cx="${x}" cy="${y}" r="${1.5 + r() * 2}" fill="${c}"/>`;
+            const leaf = (x, y, c) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="3.5" fill="${c}" transform="rotate(${r() * 180} ${x} ${y})"/>`;
+            const ridge = (y, h, c, o) => { let p = `M0 600 L0 ${y}`; for (let x = 40; x <= 440; x += 40) p += ` L${x} ${y - r() * h}`; return `<path d="${p} L400 600Z" fill="${c}" opacity="${o}"/>`; };
+            const skyline = (base, c) => many(11, i => { const h = 70 + r() * 190, x = i * 38 - 6; return `<rect x="${x}" y="${base - h}" width="34" height="${600 - base + h}" fill="${c}"/>` + many(6, k => `<rect x="${x + 6 + (k % 2) * 15}" y="${base - h + 12 + Math.floor(k / 2) * 22}" width="6" height="9" fill="${glow}" opacity="${r().toFixed(2)}"/>`); });
+            const rays = (x, y, n) => `<g opacity=".16">${many(n, i => `<path d="M${x} ${y} L${x - 18} ${y - 700} L${x + 18} ${y - 700}Z" fill="${glow}" transform="rotate(${i * 360 / n} ${x} ${y})"/>`)}<animateTransform attributeName="transform" type="rotate" from="0 ${x} ${y}" to="360 ${x} ${y}" dur="60s" repeatCount="indefinite"/></g>`;
+            const waves = (y, c, d) => `<path d="M-100 ${y} q25 -18 50 0 ${'t50 0 '.repeat(12)}V600 H-100Z" fill="${c}"><animateTransform attributeName="transform" type="translate" values="0 0;100 0" dur="${d}s" repeatCount="indefinite"/></path>`;
+            switch (type) {
+                case 'sea': return rays(200, 330, 14) + orb(200, 300, 70) + waves(380, '#3d2370', 7) + `<g fill="${ink}"><path d="M130 392 H282 L254 430 H158Z"/><path d="M204 250 V392 H196 V250Z"/><path d="M208 262 Q282 315 212 372Z"/><path d="M192 278 Q142 325 192 370Z"/><animateTransform attributeName="transform" type="rotate" values="-3 205 410;3 205 410;-3 205 410" dur="5s" repeatCount="indefinite"/></g>` + waves(425, '#1c1245', 5) + waves(475, '#0a0824', 3.5);
+                case 'gate': return orb(200, 210, 75) + `<g fill="${ink}"><path d="M60 235 Q200 205 340 235 L334 262 Q200 238 66 262Z"/><rect x="85" y="290" width="230" height="18"/><rect x="108" y="250" width="26" height="260"/><rect x="266" y="250" width="26" height="260"/></g>` + ridge(500, 30, ink, 1) + drift(40, glow, -140, dot);
+                case 'castle': return orb(285, 160, 62) + ridge(400, 90, '#2a0510', .8) + `<path fill="${ink}" d="M70 600 V380 H95 V300 L112 262 L130 300 V360 H165 V250 H180 V225 L205 170 L230 225 V250 H245 V380 H285 V320 L300 285 L318 320 V600Z"/>` + ridge(500, 45, ink, 1) + drift(35, '#ff7755', -180, dot);
+                case 'peaks': return many(60, () => dot(r() * 400, r() * 300, '#fff')) + orb(120, 150, 48) + `<path d="M-20 520 L150 240 L260 520Z" fill="#17466b"/><path d="M150 240 L112 303 L140 292 L158 318 L184 300Z" fill="${glow}"/><path d="M110 540 L290 290 L450 540Z" fill="#0b2744"/>` + ridge(500, 40, ink, 1) + drift(60, '#fff', 120, dot);
+                case 'pagoda': return rays(200, 250, 18) + orb(200, 230, 82) + `<g fill="${ink}">${many(4, i => `<path d="M${135 - i * 24} ${270 + i * 70} Q200 ${255 + i * 70} ${200} ${225 + i * 70} Q200 ${255 + i * 70} ${265 + i * 24} ${270 + i * 70}Z"/><rect x="${167 - i * 12}" y="${268 + i * 70}" width="${66 + i * 24}" height="42"/>`)}</g>` + ridge(520, 30, ink, 1) + drift(28, '#ffb347', 160, leaf);
+                case 'storm': return rays(200, 300, 12) + orb(200, 290, 55) + many(4, i => `<path d="M${50 + i * 100} 0 l-22 130 l26 -8 l-34 150 l70 -185 l-30 8 l30 -95Z" fill="${glow}" opacity="0"><animate attributeName="opacity" values="0;0;1;0;.7;0" dur="${3 + i}s" repeatCount="indefinite"/></path>`) + ridge(430, 130, '#2c1650', 1) + ridge(510, 90, ink, 1) + drift(30, glow, -200, dot);
+                case 'city': return orb(200, 230, 78) + skyline(450, '#2a1348') + skyline(540, ink) + drift(25, '#fff', -90, dot);
+                case 'rain': return skyline(430, '#16070b') + `<path d="M0 600 V120 L110 250 V600Z M400 600 V90 L290 250 V600Z" fill="${ink}"/><rect x="42" y="260" width="20" height="150" fill="${glow}"><animate attributeName="opacity" values="1;.2;1;1;.4;1" dur="2s" repeatCount="indefinite"/></rect><rect x="336" y="230" width="20" height="120" fill="#35d0ff" opacity=".8"/><ellipse cx="200" cy="560" rx="130" ry="18" fill="${glow}" opacity=".3"/>` + many(70, () => { const x = r() * 440, d = (.5 + r() * .6).toFixed(2); return `<line x1="${x}" y1="-40" x2="${x - 8}" y2="-10" stroke="#ffd0d0" stroke-width="1.2" opacity=".5"><animateTransform attributeName="transform" type="translate" values="0 0;-60 660" dur="${d}s" begin="-${r().toFixed(2)}s" repeatCount="indefinite"/></line>`; });
+                case 'forest': { const pines = (base, c, n) => many(n, () => { const x = r() * 420 - 10, h = 110 + r() * 150; return `<path d="M${x} ${base - h} L${x + 32} ${base} H${x - 32}Z" fill="${c}"/><rect x="${x - 32}" y="${base - 1}" width="64" height="${600 - base}" fill="${c}"/>`; }); return orb(210, 190, 56) + pines(440, '#4d4436', 16) + pines(505, '#2a261f', 14) + pines(590, ink, 11) + drift(30, glow, -60, dot); }
+                case 'burst': return rays(200, 330, 24) + orb(200, 330, 50) + skyline(480, '#04303a') + skyline(560, ink) + drift(40, glow, -220, dot);
+                case 'bamboo': return orb(200, 200, 90) + many(13, () => { const x = r() * 400, w = 7 + r() * 12; return `<g><rect x="${x}" y="-20" width="${w}" height="640" fill="${ink}" opacity="${(.55 + r() * .45).toFixed(2)}"/>${many(6, k => `<rect x="${x - 2}" y="${k * 105 + r() * 40}" width="${w + 4}" height="3" fill="#8e9ab5"/>`)}<animateTransform attributeName="transform" type="rotate" values="-1 ${x} 600;1 ${x} 600;-1 ${x} 600" dur="${(5 + r() * 4).toFixed(1)}s" repeatCount="indefinite"/></g>`; }) + drift(22, '#dfe8ff', 130, leaf);
+                case 'jungle': return rays(200, 120, 16) + orb(200, 220, 45) + many(26, i => { const left = i % 2 === 0, x = left ? r() * 90 : 310 + r() * 90, y = r() * 600; return `<ellipse cx="${x}" cy="${y}" rx="${55 + r() * 45}" ry="${16 + r() * 12}" fill="${i % 3 ? ink : '#06351f'}" transform="rotate(${r() * 100 - 50} ${x} ${y})"/>`; }) + ridge(510, 60, ink, 1) + drift(45, glow, -80, dot);
+                case 'road': return orb(200, 330, 90) + skyline(420, '#3b1440') + `<rect y="418" width="400" height="182" fill="#12081f"/><path d="M188 418 H212 L390 600 H10Z" fill="#241338"/><line x1="200" y1="425" x2="200" y2="600" stroke="${glow}" stroke-width="5" stroke-dasharray="18 22"><animate attributeName="stroke-dashoffset" from="40" to="0" dur=".7s" repeatCount="indefinite"/></line><path d="M300 440 L322 150 L344 440 M308 360 H336 M314 280 H330" stroke="${ink}" stroke-width="6" fill="none"/>`;
+                case 'stadium': return [60, 340].map(x => `<path d="M${x} 120 L${x - 130} 600 H${x + 130}Z" fill="${glow}" opacity=".13"><animate attributeName="opacity" values=".08;.22;.08" dur="3s" repeatCount="indefinite"/></path><rect x="${x - 30}" y="105" width="60" height="26" rx="4" fill="#fff"/><rect x="${x - 3}" y="130" width="6" height="270" fill="${ink}"/>`).join('') + `<path d="M0 400 Q200 350 400 400 V600 H0Z" fill="#06304a"/><g stroke="#fff" stroke-width="2" fill="none" opacity=".5"><ellipse cx="200" cy="490" rx="110" ry="36"/><line x1="0" y1="490" x2="400" y2="490"/></g><g><circle cx="200" cy="290" r="46" fill="#fff"/><path d="M200 272 L217 285 L210 305 H190 L183 285Z" fill="${ink}"/><path d="M200 272 V245 M217 285 L243 277 M210 305 L227 328 M190 305 L173 328 M183 285 L157 277" stroke="${ink}" stroke-width="3"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -28;0 0" dur="2.4s" repeatCount="indefinite"/></g>` + drift(30, glow, -120, dot);
+                case 'stage': return [40, 130, 270, 360].map((x, i) => `<path d="M${x} -20 L${x - 65} 520 H${x + 65}Z" fill="${i % 2 ? '#6fe7ff' : glow}" opacity=".18"><animateTransform attributeName="transform" type="rotate" values="-14 ${x} -20;14 ${x} -20;-14 ${x} -20" dur="${4 + i}s" repeatCount="indefinite"/></path>`).join('') + many(24, () => { const x = r() * 400, y = r() * 420, s = 4 + r() * 9; return `<path d="M${x} ${y - s} Q${x} ${y} ${x + s} ${y} Q${x} ${y} ${x} ${y + s} Q${x} ${y} ${x - s} ${y} Q${x} ${y} ${x} ${y - s}Z" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="${(1.5 + r() * 3).toFixed(1)}s" repeatCount="indefinite"/></path>`; }) + many(24, i => `<circle cx="${i * 18}" cy="${535 + r() * 35}" r="${17 + r() * 8}" fill="${ink}"/>`) + `<rect y="560" width="400" height="40" fill="${ink}"/>`;
+                default: return [[200, 270, 105, 40, 1], [320, 410, 62, 24, -1], [72, 420, 76, 30, -1]].map(([x, y, s, d, dir]) => `<g><circle cx="${x}" cy="${y}" r="${s}" fill="none" stroke="${glow}" stroke-width="16" opacity=".75"/><circle cx="${x}" cy="${y}" r="${s + 14}" fill="none" stroke="${glow}" stroke-width="15" stroke-dasharray="${(Math.PI * (s + 14) / 12).toFixed(2)}" opacity=".75"/>${many(6, i => `<rect x="${x - 4}" y="${y - s}" width="8" height="${s * 2}" fill="${glow}" opacity=".4" transform="rotate(${i * 30} ${x} ${y})"/>`)}<circle cx="${x}" cy="${y}" r="${s * .22}" fill="${ink}" stroke="${glow}" stroke-width="6"/><animateTransform attributeName="transform" type="rotate" from="0 ${x} ${y}" to="${360 * dir} ${x} ${y}" dur="${d}s" repeatCount="indefinite"/></g>`).join('') + drift(35, glow, -160, dot);
+            }
+        }
+
+        const coverCache = {};
+        function coverSrc(item) {
+            if (item.photo) return item.photo;
+            if (coverCache[item.id]) return coverCache[item.id];
+            const [type, top, mid, glow] = ART[item.id];
+            const name = item.series.toUpperCase().replace(/&/g, '&amp;');
+            const size = Math.min(40, Math.floor(520 / name.length));
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".65" stop-color="${mid}"/><stop offset="1" stop-color="#05050a"/></linearGradient><pattern id="d" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".12"/></pattern></defs><rect width="400" height="600" fill="url(#s)"/>${sceneShapes(type, glow, seeded(item.id * 7919))}<rect width="400" height="600" fill="url(#d)"/><rect y="505" width="400" height="95" fill="#05050a" opacity=".72"/><rect x="24" y="522" width="46" height="4" fill="${glow}"/><text x="24" y="562" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${size}" fill="#fff">${name}</text><text x="24" y="584" font-family="sans-serif" font-size="14" letter-spacing="3" fill="${glow}">${item.jpTitle.replace(/\s*\d+$/, '')}</text></svg>`;
+            return (coverCache[item.id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+        }
+
+        function generateMangaCoverSVG(item) {
+            return `<img src="${coverSrc(item)}" alt="${item.series}" class="w-full h-full object-cover">`;
+        }
+
+        // ==========================================
+        // 2. STATE MANAGEMENT & HERO SPOTLIGHTS
+        // ==========================================
+        const state = {
+            selectedGenre: "All",
+            searchQuery: "",
+            sortBy: "featured",
+            wishlist: [],
+            showWishlistOnly: false,
+            cart: [],
+            promoApplied: false,
+            heroIndex: 0
+        };
+
+        const HERO_SPOTLIGHTS = [
+            {
+                id: 1,
+                tag: "🔥 One Piece • Gear 5 Awakening",
+                title: "SET SAIL WITH ONE PIECE",
+                desc: "Every volume of Luffy's adventure, from the very first page onwards. Pick up the ones you're missing, or grab the whole set for less.",
+                cta: "Browse One Piece"
+            },
+            {
+                id: 2,
+                tag: "⚡ Jujutsu Kaisen • Culling Game",
+                title: "JUJUTSU KAISEN, VOLUME BY VOLUME",
+                desc: "Cursed spirits, sorcerers and Sukuna. Start from Vol. 1 or jump straight to the fight you've been waiting for.",
+                cta: "Browse Jujutsu Kaisen"
+            },
+            {
+                id: 3,
+                tag: "🖤 Berserk • Deluxe Hardcover",
+                title: "BERSERK, THE DARK FANTASY CLASSIC",
+                desc: "Kentaro Miura's dark fantasy epic. Start from the beginning or pick up right where you left off.",
+                cta: "Browse Berserk"
+            }
+        ];
+
+        // ==========================================
+        // 3. HERO & GENRE UI RENDERERS
+        // ==========================================
+        function renderHeroSpotlight() {
+            const tabsContainer = document.getElementById('heroTabsContainer');
+            const contentContainer = document.getElementById('heroContentContainer');
+            if (!tabsContainer || !contentContainer) return;
+
+            tabsContainer.innerHTML = HERO_SPOTLIGHTS.map((spot, idx) => `
+                <button 
+                    onclick="switchHero(${idx})"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${state.heroIndex === idx ? 'bg-crimson text-white shadow-neon-crimson' : 'bg-surface hover:bg-white/10 text-slate-300'}"
+                >
+                    ✨ ${MANGA_CATALOG.find(m => m.id === spot.id)?.series || "Pick " + (idx + 1)}
+                </button>
+            `).join('');
+
+            const spot = HERO_SPOTLIGHTS[state.heroIndex];
+            contentContainer.innerHTML = `
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/20 border border-crimson/40 text-crimson text-xs font-bold">
+                        <span>${spot.tag}</span>
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-wide uppercase">
+                        ${spot.title}
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                        ${spot.desc}
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <button onclick="selectGenre('${MANGA_CATALOG[state.heroIndex].series}')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-crimson to-pink-600 hover:opacity-95 text-white font-bold text-sm shadow-neon-crimson transition-all">
+                            📖 ${spot.cta}
+                        </button>
+                        <button onclick="triggerSurpriseMe()" class="px-5 py-3 rounded-xl bg-surface hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-medium transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-dice text-cyan"></i>
+                            <span>Surprise Me!</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="book-stage" data-tilt>
+                        <div class="book-float">
+                            <div class="book">
+                                <img class="book-front" src="${coverSrc(MANGA_CATALOG[state.heroIndex])}" alt="${MANGA_CATALOG[state.heroIndex].series}">
+                                <div class="book-spine">${MANGA_CATALOG[state.heroIndex].series}</div>
+                                <div class="book-pages"></div>
+                            </div>
+                        </div>
+                        <div class="book-shadow"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchHero(idx) {
+            state.heroIndex = idx;
+            renderHeroSpotlight();
+        }
+
+        const GENRE_ICON = { All: "🌐", Shonen: "⚔️", "Dark Fantasy": "🌑", Action: "💥", Sports: "⚽", "Slice of Life": "🍃", Drama: "🎭" };
+        const GENRE_ORDER = ["Shonen", "Dark Fantasy", "Action", "Sports", "Slice of Life", "Drama"];
+
+        function renderSeriesMenu() {
+            const menu = document.getElementById('seriesSelect');
+            menu.innerHTML = '<option value="All">All series</option>' + MANGA_CATALOG.map(m => m.series).sort()
+                .map(n => `<option value="${n}">${n}</option>`).join('');
+        }
+
+        function renderGenrePills() {
+            const container = document.getElementById('genreFilterContainer');
+            if (!container) return;
+
+            const genres = ["All", ...GENRE_ORDER];
+            
+            container.innerHTML = genres.map(g => {
+                const isActive = state.selectedGenre === g;
+                return `
+                    <button 
+                        onclick="selectGenre('${g}')"
+                        class="px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all shrink-0 ${isActive ? 'bg-crimson text-white shadow-neon-crimson font-bold' : 'bg-surface hover:bg-white/10 text-slate-300 border border-white/10'}"
+                    >
+                        ${GENRE_ICON[g]} ${g} <span class="opacity-60 ml-1">${g === 'All' ? MANGA_CATALOG.length : MANGA_CATALOG.filter(m => m.genre === g).length}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 4. CATALOG RENDERING & FILTERING
+        // ==========================================
+        function handleSearch(query) {
+            state.searchQuery = query.trim().toLowerCase();
+            const clearBtnDesktop = document.getElementById('clearSearchDesktop');
+            if (clearBtnDesktop) {
+                if (state.searchQuery.length > 0) clearBtnDesktop.classList.remove('hidden');
+                else clearBtnDesktop.classList.add('hidden');
+            }
+            renderCatalog();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            state.searchQuery = '';
+            document.getElementById('clearSearchDesktop').classList.add('hidden');
+            renderCatalog();
+        }
+
+        function selectGenre(genre) {
+            state.selectedGenre = genre;
+            state.showWishlistOnly = false;
+            updateWishlistUIState();
+            renderGenrePills();
+            const menu = document.getElementById('seriesSelect');
+            menu.value = MANGA_CATALOG.some(m => m.series === genre) ? genre : 'All';
+            renderCatalog();
+        }
+
+        function handleSort(sortVal) {
+            state.sortBy = sortVal;
+            renderCatalog();
+        }
+
+        function toggleWishlistFilter() {
+            state.showWishlistOnly = !state.showWishlistOnly;
+            updateWishlistUIState();
+            renderCatalog();
+        }
+
+        function updateWishlistUIState() {
+            const btn = document.getElementById('wishlistToggleBtn');
+            const icon = document.getElementById('wishlistHeaderIcon');
+            if (state.showWishlistOnly) {
+                btn.className = "relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-crimson text-white font-medium transition-all flex items-center gap-2 shadow-neon-crimson";
+                icon.className = "fa-solid fa-heart text-base";
+            } else {
+                btn.className = "relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-slate-300 hover:text-crimson transition-all flex items-center gap-2";
+                icon.className = "fa-regular fa-heart text-base";
+            }
+        }
+
+        function toggleWishlist(id, event) {
+            if (event) event.stopPropagation();
+            const index = state.wishlist.indexOf(id);
+            if (index > -1) {
+                state.wishlist.splice(index, 1);
+                showToast("Taken off your wishlist", "cyan");
+            } else {
+                state.wishlist.push(id);
+                showToast("Saved to your wishlist ♥", "crimson");
+            }
+            updateWishlistBadge();
+            renderCatalog();
+            const qvHeart = document.querySelector('#quickViewContent button[title="Wishlist"] i');
+            if (qvHeart && window.qv && !document.getElementById('quickViewModal').classList.contains('hidden')) {
+                const on = state.wishlist.includes(window.qv.id);
+                qvHeart.className = `${on ? 'fa-solid text-crimson' : 'fa-regular'} fa-heart text-lg`;
+            }
+        }
+
+        function updateWishlistBadge() {
+            const badge = document.getElementById('wishlistBadge');
+            if (state.wishlist.length > 0) {
+                badge.textContent = state.wishlist.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function triggerSurpriseMe() {
+            const randomItem = MANGA_CATALOG[Math.floor(Math.random() * MANGA_CATALOG.length)];
+            openQuickView(randomItem.id);
+            showToast(`🎲 How about ${randomItem.series}?`, "cyan");
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('mangaGrid');
+            const emptyState = document.getElementById('emptyState');
+            const heading = document.getElementById('catalogHeading');
+            const countText = document.getElementById('resultsCountText');
+
+            let list = MANGA_CATALOG.filter(item => {
+                const matchesGenre = state.selectedGenre === "All" || item.genre === state.selectedGenre || item.series === state.selectedGenre;
+                const matchesSearch = state.searchQuery === "" || 
+                    item.title.toLowerCase().includes(state.searchQuery) || 
+                    item.series.toLowerCase().includes(state.searchQuery) || 
+                    item.author.toLowerCase().includes(state.searchQuery);
+                const matchesWishlist = !state.showWishlistOnly || state.wishlist.includes(item.id);
+                return matchesGenre && matchesSearch && matchesWishlist;
+            });
+
+            // Sorting
+            if (state.sortBy === 'price-low') {
+                list.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === 'price-high') {
+                list.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === 'rating') {
+                list.sort((a, b) => b.rating - a.rating);
+            }
+
+            if (state.showWishlistOnly) {
+                heading.textContent = "YOUR WISHLIST";
+                countText.textContent = `${list.length} saved so far`;
+            } else if (state.selectedGenre !== "All") {
+                heading.textContent = `${state.selectedGenre.toUpperCase()} MANGA`;
+                countText.textContent = list.length === 1 ? `1 series in ${state.selectedGenre}` : `${list.length} series in ${state.selectedGenre}`;
+            } else {
+                heading.textContent = "ALL MANGA";
+                countText.textContent = `${list.length} series • pick any volume`;
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const grouped = state.selectedGenre === "All" && state.searchQuery === "" && !state.showWishlistOnly && state.sortBy === "featured";
+            if (grouped) list.sort((a, b) => GENRE_ORDER.indexOf(a.genre) - GENRE_ORDER.indexOf(b.genre));
+
+            grid.innerHTML = list.map((item, order) => {
+                const count = list.filter(m => m.genre === item.genre).length;
+                const header = grouped && (order === 0 || list[order - 1].genre !== item.genre)
+                    ? `<div class="section-title"><h3>${item.genre}</h3><span>${count} ${count === 1 ? 'book' : 'books'}</span></div>`
+                    : '';
+                const isWishlisted = state.wishlist.includes(item.id);
+                return `${header}
+                    <div class="card-wrap" style="animation-delay:${order * 60}ms">
+                    <div 
+                        data-tilt
+                        onclick="openQuickView(${item.id})"
+                        class="h-full manga-card glass-panel rounded-2xl overflow-hidden border border-white/10 flex flex-col cursor-pointer group relative"
+                    >
+                        <!-- Top Badges & Wishlist -->
+                        <div class="absolute top-3 left-3 right-3 z-20 flex justify-between items-center pointer-events-none">
+                            <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md text-cyan border border-white/20 shadow-lg pointer-events-auto">
+                                ${item.badge}
+                            </span>
+                            <button 
+                                onclick="toggleWishlist(${item.id}, event)"
+                                class="w-8 h-8 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/20 flex items-center justify-center text-xs transition-transform hover:scale-110 pointer-events-auto ${isWishlisted ? 'text-crimson bg-crimson/20' : 'text-slate-300 hover:text-crimson'}"
+                                title="Wishlist"
+                            >
+                                <i class="${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Cover Art -->
+                        <div class="w-full aspect-[2/3] overflow-hidden bg-charcoal relative">
+                            <img 
+                                src="${coverSrc(item)}" 
+                                alt="${item.series}" 
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            />
+                            
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 flex flex-col flex-grow justify-between bg-charcoal/90">
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-jp">
+                                    <span>${item.series}</span>
+                                    <span class="text-amber-400"><i class="fa-solid fa-star"></i> ${item.rating.toFixed(1)}</span>
+                                </div>
+                                <h3 class="font-display font-bold text-sm text-white line-clamp-1 group-hover:text-cyan transition-colors">
+                                    ${item.series}
+                                </h3>
+                                <p class="text-[11px] text-slate-400 mt-0.5 truncate">${item.author}</p>
+                                <p class="text-[11px] text-cyan mt-0.5">${item.volumes} volumes • ${item.status}</p>
+                            </div>
+
+                            <div class="pt-3 mt-3 border-t border-white/10 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] text-slate-500 block">Per volume from</span>
+                                    <span class="font-display font-bold text-sm text-crimson">${inr(item.price)}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button 
+                                        onclick="event.stopPropagation(); addToCart(${item.id}, 'Full Box Set')"
+                                        class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-[10px] font-bold transition-all"
+                                        title="Order the complete set"
+                                    >
+                                        📦 Full Set
+                                    </button>
+                                    <button 
+                                        onclick="event.stopPropagation(); openQuickView(${item.id})"
+                                        class="px-3 py-1.5 rounded-lg bg-crimson hover:bg-crimson/90 text-white text-xs font-bold shadow-neon-crimson transition-all flex items-center justify-center gap-1"
+                                    >
+                                        <span>📚 Pick Volume</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 7. QUICK VIEW MODAL
+        // ==========================================
+        function openQuickView(id) {
+            const item = MANGA_CATALOG.find(m => m.id === id);
+            if (!item) return;
+            window.qv = { id, vol: 1, format: 'Paperback' };
+            const isWishlisted = state.wishlist.includes(item.id);
+            const volButtons = Array.from({ length: item.volumes }, (_, i) =>
+                `<button type="button" data-vol="${i + 1}" onclick="setQuickViewVolume(${i + 1})" class="qv-vol">${i + 1}</button>`).join('');
+            document.getElementById('quickViewContent').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <div class="md:col-span-5">
+                        <div class="w-full aspect-[2/3] rounded-xl overflow-hidden border border-white/20 shadow-2xl relative">
+                            <img src="${coverSrc(item)}" alt="${item.series}" class="w-full h-full object-cover object-center" />
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-cyan/15 text-cyan border border-cyan/30">${item.series} • ${item.genre}</span>
+                            <span class="text-xs font-jp text-slate-400">${item.jpTitle.replace(/\s*\d+$/, '')}</span>
+                        </div>
+                        <h2 id="qvTitle" class="font-display text-2xl font-bold text-white"></h2>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+                            <span>Author: <strong class="text-white">${item.author}</strong></span>
+                            <span>Publisher: <strong class="text-white">${item.publisher}</strong></span>
+                            <span>${item.volumes} volumes • ${item.status}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="text-amber-400 font-bold"><i class="fa-solid fa-star"></i> ${item.rating.toFixed(1)} / 5.0</span>
+                            <span class="text-slate-500">•</span>
+                            <span class="text-slate-400">${item.reviews} reviews</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-b border-white/10 py-3">${item.synopsis}</p>
+
+                        <div id="qvVolWrap" class="space-y-2">
+                            <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Choose Volume (1–${item.volumes})</label>
+                            <div class="qv-grid">${volButtons}</div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Edition</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                ${[['Paperback', '📖 Tankōbon', item.price], ['Collector Hardcover', '📕 Hardcover', item.hardcoverPrice], ['Full Box Set', '🗃️ Complete Set', item.boxSetPrice]].map(([f, label, price]) => `
+                                <button type="button" data-format="${f}" onclick="setQuickViewFormat('${f}')" class="qv-fmt p-2.5 rounded-xl border text-left transition-all">
+                                    <span class="text-[10px] text-slate-400 block">${label}</span>
+                                    <span class="font-display font-bold text-xs text-white">${inr(price)}</span>
+                                </button>`).join('')}
+                            </div>
+                        </div>
+
+                        <p id="qvStock" class="text-xs font-semibold"></p>
+                        <div class="flex items-center gap-3 pt-2">
+                            <button id="qvAddCartBtn" onclick="addQuickViewToCart()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-crimson to-pink-600 hover:opacity-95 text-white font-bold text-sm shadow-neon-crimson transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i><span id="qvAddLabel"></span>
+                            </button>
+                            <button onclick="toggleWishlist(${item.id})" class="p-3 rounded-xl bg-surface hover:bg-white/10 border border-white/15 text-slate-300 hover:text-crimson transition-all" title="Wishlist">
+                                <i class="${isWishlisted ? 'fa-solid text-crimson' : 'fa-regular'} fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            refreshQV();
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function qvPrice() {
+            const item = MANGA_CATALOG.find(m => m.id === qv.id);
+            return qv.format === 'Paperback' ? item.price : qv.format === 'Collector Hardcover' ? item.hardcoverPrice : item.boxSetPrice;
+        }
+
+        function refreshQV() {
+            const item = MANGA_CATALOG.find(m => m.id === qv.id);
+            const box = qv.format === 'Full Box Set';
+            document.getElementById('qvTitle').textContent = cartTitle(item, qv.format, qv.vol);
+            document.getElementById('qvAddLabel').textContent = `Add to Cart • ${inr(qvPrice())}`;
+            document.getElementById('qvVolWrap').style.display = box ? 'none' : '';
+            const left = getStock(item.id, qv.format, qv.vol);
+            const st = document.getElementById('qvStock');
+            st.textContent = left <= 0 ? 'Sold out' : left <= 5 ? `Only ${left} left!` : `In stock (${left})`;
+            st.style.color = left <= 0 ? '#ff6b8e' : left <= 5 ? '#ffb347' : '#7df3ff';
+            const addBtn = document.getElementById('qvAddCartBtn');
+            addBtn.disabled = left <= 0; addBtn.style.opacity = left <= 0 ? .45 : 1;
+            document.querySelectorAll('.qv-vol').forEach(b => b.classList.toggle('out', !box && getStock(item.id, qv.format, Number(b.dataset.vol)) <= 0));
+            document.querySelectorAll('.qv-vol').forEach(b => b.classList.toggle('active', Number(b.dataset.vol) === qv.vol));
+            document.querySelectorAll('.qv-fmt').forEach(b => {
+                const on = b.dataset.format === qv.format;
+                b.classList.toggle('border-crimson', on); b.classList.toggle('bg-crimson/15', on);
+                b.classList.toggle('border-white/10', !on); b.classList.toggle('bg-obsidian', !on);
+            });
+        }
+
+        function setQuickViewVolume(v) { qv.vol = v; refreshQV(); }
+        function setQuickViewFormat(f) { qv.format = f; refreshQV(); }
+        function addQuickViewToCart() { addToCart(qv.id, qv.format, qv.format === 'Full Box Set' ? null : qv.vol); closeQuickView(); }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 8. SHOPPING CART & CHECKOUT LOGIC
+        // ==========================================
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            if (open) {
+                renderCart();
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function addToCart(id, format = 'Paperback', vol = null) {
+            const item = MANGA_CATALOG.find(m => m.id === id);
+            if (!item) return;
+            if (format !== 'Full Box Set' && !vol) vol = 1;
+            const left = getStock(id, format, vol);
+            if (cartQtyFor(id, format, vol) + 1 > left) return showToast(left <= 0 ? 'Sorry, that one is sold out' : `Only ${left} left, sorry!`, 'crimson');
+
+            const existing = state.cart.find(c => c.id === id && c.format === format && c.vol === vol);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id, format, vol, qty: 1 });
+            }
+
+            updateCartBadge();
+            renderCart();
+            showToast(`Added ${cartTitle(item, format, vol)} to your cart`, 'cyan');
+        }
+
+        function updateCartQty(index, delta) {
+            const c = state.cart[index];
+            if (delta > 0 && cartQtyFor(c.id, c.format, c.vol) + delta > getStock(c.id, c.format, c.vol)) return showToast(`Only ${getStock(c.id, c.format, c.vol)} left, sorry!`, 'crimson');
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const totalItems = state.cart.reduce((sum, entry) => sum + entry.qty, 0);
+            document.getElementById('cartCountBadge').textContent = totalItems;
+            document.getElementById('drawerCartCount').textContent = totalItems;
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promoInput');
+            const feedback = document.getElementById('promoFeedback');
+            const code = input.value.trim().toUpperCase();
+
+            feedback.classList.remove('hidden');
+            if (code === 'ANIME10' || code === 'CLASH10') {
+                state.promoApplied = true;
+                feedback.textContent = "✓ Done! 10% off is applied.";
+                feedback.className = "text-[11px] mt-1.5 text-cyan font-medium";
+                showToast("Promo applied: 10% off!", "cyan");
+                renderCart();
+            } else {
+                state.promoApplied = false;
+                feedback.textContent = "✕ Hmm, that code doesn't work. Try CLASH10 for 10% off.";
+                feedback.className = "text-[11px] mt-1.5 text-crimson font-medium";
+                renderCart();
+            }
+        }
+
+        const FREE_SHIP_AT = 999, SHIP_FEE = 49;
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-500 text-2xl mb-4">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-white text-base mb-1">Your cart is empty</h4>
+                        <p class="text-xs text-slate-400 max-w-xs mb-5">Nothing here yet. Find a series you love and pick your first volume.</p>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold">
+                            🔍 Browse Manga
+                        </button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                updateShippingBar(0);
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            let subtotal = 0;
+
+            container.innerHTML = state.cart.map((entry, idx) => {
+                const product = MANGA_CATALOG.find(m => m.id === entry.id);
+                const unitPrice = entry.format === 'Paperback' 
+                    ? product.price 
+                    : entry.format === 'Collector Hardcover' 
+                        ? product.hardcoverPrice 
+                        : product.boxSetPrice;
+                const lineTotal = unitPrice * entry.qty;
+                subtotal += lineTotal;
+
+                return `
+                    <div class="flex gap-3.5 p-3 rounded-xl bg-obsidian/70 border border-white/10 items-center">
+                        <div class="w-14 h-[84px] rounded-lg overflow-hidden shrink-0 border border-white/15">
+                            ${generateMangaCoverSVG(product, true)}
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-display font-bold text-sm text-white truncate">${cartTitle(product, entry.format, entry.vol)}</h4>
+                            <span class="text-[11px] text-cyan block">${entry.format}</span>
+                            <span class="font-mono text-xs text-slate-300 mt-1 block">${inr(lineTotal)}</span>
+                        </div>
+
+                        <div class="flex flex-col items-end gap-2">
+                            <button onclick="removeCartItem(${idx})" class="text-slate-500 hover:text-crimson text-xs transition-colors" title="Remove">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <div class="flex items-center bg-charcoal border border-white/10 rounded-lg overflow-hidden">
+                                <button onclick="updateCartQty(${idx}, -1)" class="px-2 py-1 text-xs text-slate-300 hover:bg-white/10">-</button>
+                                <span class="px-2 text-xs font-mono font-bold text-white">${entry.qty}</span>
+                                <button onclick="updateCartQty(${idx}, 1)" class="px-2 py-1 text-xs text-slate-300 hover:bg-white/10">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const discount = state.promoApplied ? subtotal * 0.10 : 0;
+            const afterDiscount = subtotal - discount;
+            const shipping = afterDiscount >= FREE_SHIP_AT ? 0 : SHIP_FEE;
+            const total = afterDiscount + shipping;
+            window.lastTotal = total;
+            window.lastBreakdown = { subtotal, discount, shipping, total };
+
+            document.getElementById('cartSubtotal').textContent = inr(subtotal);
+            
+            const discountRow = document.getElementById('discountRow');
+            if (state.promoApplied) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cartDiscount').textContent = `-${inr(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('cartShipping').textContent = shipping === 0 ? 'FREE' : inr(shipping);
+            document.getElementById('cartTotal').textContent = inr(total);
+
+            updateShippingBar(afterDiscount);
+        }
+
+        function updateShippingBar(amount) {
+            const threshold = FREE_SHIP_AT;
+            const pct = Math.min(100, Math.round((amount / threshold) * 100));
+            const bar = document.getElementById('shippingBar');
+            const pctText = document.getElementById('shippingPercent');
+            const msg = document.getElementById('shippingMsg');
+
+            bar.style.width = `${pct}%`;
+            pctText.textContent = `${pct}%`;
+
+            if (amount >= threshold) {
+                msg.innerHTML = `<span class="text-cyan font-bold">✓ Nice! Delivery is free on this order</span>`;
+            } else {
+                const diff = Math.ceil(threshold - amount).toLocaleString('en-IN');
+                msg.innerHTML = `Add <span class="text-white font-bold">₹${diff}</span> more and delivery is free`;
+            }
+        }
+
+        function processCheckout() {
+            const val = id => document.getElementById(id).value.trim();
+            const err = document.getElementById('shipError');
+            const phoneDigits = val('shipPhone').replace(/[\s()+-]/g, '');
+            let problem = '';
+            if (val('shipName').length < 2) problem = 'What should we call you? Please enter your name.';
+            else if (!/^\d{7,15}$/.test(phoneDigits)) problem = 'That phone number doesn\'t look right. Please check it.';
+            else if (val('shipAddress').length < 8) problem = 'Please add your full address so we can find you.';
+            else if (val('shipCity').length < 2) problem = 'Which city are you in?';
+            else if (!/^[A-Za-z0-9 -]{4,10}$/.test(val('shipZip'))) problem = 'Please check your PIN code.';
+            err.classList.toggle('hidden', !problem);
+            err.textContent = problem;
+            if (problem) return;
+            const short = state.cart.find(e => e.qty > getStock(e.id, e.format, e.vol));
+            if (short) {
+                err.classList.remove('hidden');
+                err.textContent = `"${cartTitle(MANGA_CATALOG.find(m => m.id === short.id), short.format, short.vol)}" has only ${getStock(short.id, short.format, short.vol)} left. Please lower the quantity.`;
+                return;
+            }
+            const ship = { name: val('shipName'), phone: val('shipPhone'), address: val('shipAddress'), city: val('shipCity'), zip: val('shipZip') };
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+            const orderId = "MC-" + Math.floor(100000 + Math.random() * 900000);
+
+            footer.classList.add('hidden');
+            container.innerHTML = `
+                <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4 toast-enter">
+                    <div class="w-20 h-20 rounded-full bg-cyan/15 border-2 border-cyan flex items-center justify-center text-cyan text-3xl mb-5 shadow-neon-cyan">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span class="font-jp text-xs text-crimson tracking-widest mb-1">注文完了 • ORDER PLACED</span>
+                    <h4 class="font-display font-bold text-2xl text-white mb-2">Arigatō, you're all set!</h4>
+                    <p id="orderStatusMsg" class="text-xs text-slate-300 leading-relaxed mb-4">
+                        ${orderChannels().length ? `Sending your order to the store…` : `<b class="text-crimson">Demo mode:</b> online ordering isn't connected yet, so the store has NOT received this order.`}
+                    </p>
+                    <div class="bg-obsidian border border-white/10 rounded-xl px-4 py-2.5 mb-6">
+                        <span class="text-[10px] text-slate-500 uppercase block">Your order number</span>
+                        <span class="font-mono font-bold text-sm text-cyan">${orderId}</span>
+                    </div>
+                    <button 
+                        onclick="finishOrderReset()" 
+                        class="w-full py-3 rounded-xl bg-crimson hover:bg-crimson/90 text-white font-bold text-xs uppercase tracking-wider transition-all"
+                    >
+                        🧭 Continue Exploring
+                    </button>
+                </div>
+            `;
+
+            const all = loadSaved('mcStock', {});
+            state.cart.forEach(e => setStockValue(all, e.id, e.format, e.vol, Math.max(0, getStock(e.id, e.format, e.vol) - e.qty)));
+            save('mcStock', all);
+            const orders = loadSaved('mcOrders', []);
+            const order = {
+                id: orderId,
+                at: Date.now(),
+                email: currentEmail(),
+                lines: state.cart.map(e => ({ id: e.id, format: e.format, vol: e.vol, qty: e.qty })),
+                total: window.lastTotal,
+                payment: document.querySelector('input[name="paymentMethod"]:checked').value,
+                ship,
+                breakdown: window.lastBreakdown,
+                itemLines: state.cart.map(e => { const m = MANGA_CATALOG.find(x => x.id === e.id); return { title: cartTitle(m, e.format, e.vol), format: e.format, qty: e.qty, unit: e.format === 'Paperback' ? m.price : e.format === 'Collector Hardcover' ? m.hardcoverPrice : m.boxSetPrice }; }),
+                delivery: {},
+                items: state.cart.map(e => `${e.qty} × ${cartTitle(MANGA_CATALOG.find(m => m.id === e.id), e.format, e.vol)} (${e.format})`).join(', ')
+            };
+            orders.push(order);
+            save('mcOrders', orders);
+            rememberShipping(ship);
+            deliverOrder(order).then(() => {
+                const el = document.getElementById('orderStatusMsg');
+                if (!el || !orderChannels().length) return;
+                const phone = ship.phone.replace(/[<>&"]/g, '');
+                const ok = orderChannels().every(c => order.delivery[c] === 'ok');
+                el.innerHTML = ok ? `✅ Got it! We'll call or message you on ${phone} to confirm your order and delivery.`
+                    : `⚠️ Your order is saved, but we couldn't reach the store just now. We'll keep trying while this page is open. Please also message us on Discord with your order number <b>${order.id}</b> so nothing gets missed.`;
+            });
+
+            state.cart = [];
+            state.promoApplied = false;
+            ['shipName', 'shipPhone', 'shipAddress', 'shipCity', 'shipZip'].forEach(id => document.getElementById(id).value = '');
+            prefillShipping();
+            updateCartBadge();
+            updateShippingBar(0);
+        }
+
+        function finishOrderReset() {
+            toggleCart(false);
+            renderCart();
+        }
+
+
+        // ===== DISCORD & ADMIN =====
+        // Paste your real invite link here so every visitor gets it:
+        const DISCORD_INVITE = "";
+        // Browser-only login: fine for a demo, NOT real security. Anyone can read this file.
+        const ADMIN_USER = "rip_noty";
+        const ADMIN_HASH = "e40a863d989c8f2eb6c8ed3f04ba15e178da75ce4137ea0fe5879f7810a81971";
+        const PRICE_FIELDS = [['price', 'Paperback'], ['hardcoverPrice', 'Hardcover'], ['boxSetPrice', 'Box Set']];
+
+        function loadSaved(key, fallback) {
+            try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+        }
+        function save(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+        }
+        const isInvite = url => /^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+\/?$/.test(url);
+
+        function applySavedPrices() {
+            const saved = loadSaved('mcPricesINR', {});
+            MANGA_CATALOG.forEach(m => PRICE_FIELDS.forEach(([k]) => {
+                if (saved[m.id] && saved[m.id][k] > 0) m[k] = Number(saved[m.id][k]);
+            }));
+        }
+
+        function openDiscord() {
+            const saved = loadSaved('mcDiscord', '');
+            const url = isInvite(saved) ? saved : DISCORD_INVITE;
+            if (!isInvite(url)) return showToast("Our Discord link isn't set up yet", "cyan");
+            window.open(url, '_blank', 'noopener');
+        }
+
+        // Pure-JS SHA-256 so login works on any page address (crypto.subtle needs https)
+        function sha256Hex(str) {
+            const bytes = Array.from(new TextEncoder().encode(str));
+            const primes = []; for (let n = 2; primes.length < 64; n++) if (primes.every(p => n % p)) primes.push(n);
+            const frac = x => Math.floor((x - Math.floor(x)) * 4294967296) >>> 0;
+            const K = primes.map(p => frac(Math.cbrt(p)));
+            let H = primes.slice(0, 8).map(p => frac(Math.sqrt(p)));
+            const bits = bytes.length * 8;
+            bytes.push(0x80); while (bytes.length % 64 !== 56) bytes.push(0);
+            for (let i = 7; i >= 0; i--) bytes.push(i > 3 ? 0 : (bits >>> (i * 8)) & 255);
+            const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+            for (let o = 0; o < bytes.length; o += 64) {
+                const w = [];
+                for (let i = 0; i < 16; i++) w[i] = (bytes[o + 4 * i] << 24) | (bytes[o + 4 * i + 1] << 16) | (bytes[o + 4 * i + 2] << 8) | bytes[o + 4 * i + 3];
+                for (let i = 16; i < 64; i++) {
+                    const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+                    w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+                }
+                let [a, b, c, d, e, f, g, h] = H;
+                for (let i = 0; i < 64; i++) {
+                    const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+                    const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+                    h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+                }
+                H = H.map((v, i) => (v + [a, b, c, d, e, f, g, h][i]) | 0);
+            }
+            return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+        }
+
+        let adminLoggedIn = false, adminFails = 0, adminLockUntil = 0;
+
+        function toggleAdmin(open) {
+            const modal = document.getElementById('adminModal');
+            if (!open) adminLoggedIn = false;
+            modal.classList.toggle('open', open);
+            if (open) renderAdmin();
+        }
+
+        async function adminLogin(event) {
+            if (event) event.preventDefault();
+            try { await adminLoginInner(); } catch (e) { const el = document.getElementById('adminError'); if (el) el.textContent = 'Login error: ' + e.message; }
+        }
+
+        async function adminLoginInner() {
+            const error = document.getElementById('adminError');
+            if (Date.now() < adminLockUntil) { error.textContent = `Too many tries. Wait ${Math.ceil((adminLockUntil - Date.now()) / 1000)}s.`; return; }
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            const hash = sha256Hex(pass);
+            if (user.toLowerCase() === ADMIN_USER && hash === ADMIN_HASH) {
+                adminLoggedIn = true;
+                renderAdmin();
+            } else {
+                if (++adminFails >= 5) { adminLockUntil = Date.now() + 30000; adminFails = 0; }
+                error.textContent = "Wrong username or password.";
+            }
+        }
+
+        function adminLogout() { adminLoggedIn = false; renderAdmin(); }
+
+        // ===== REAL ORDER DELIVERY =====
+        // Paste at least ONE of these so orders reach you (see the setup steps in Admin > Orders).
+        const ORDER_DISCORD_WEBHOOK = "";   // Discord: Channel settings > Integrations > Webhooks > Copy URL
+        const ORDER_SHEET_URL = "";         // Google Sheet web-app URL (script provided separately)
+        const ORDER_FORM_URL = "";          // Email: a Formspree form URL, https://formspree.io/f/xxxx
+
+        const CHANNEL_RULES = {
+            discord: [() => ORDER_DISCORD_WEBHOOK, /^https:\/\/(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/],
+            sheet: [() => ORDER_SHEET_URL, /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/],
+            form: [() => ORDER_FORM_URL, /^https:\/\/formspree\.io\/f\/\w+$/]
+        };
+        const CHANNEL_NAMES = { discord: 'Discord', sheet: 'Google Sheet', form: 'Email (Formspree)' };
+        const orderChannels = () => Object.keys(CHANNEL_RULES).filter(k => CHANNEL_RULES[k][1].test(CHANNEL_RULES[k][0]()));
+        const PAY_LABEL = { COD: 'Cash on Delivery', Online: 'UPI / Card (send payment link)' };
+        const rupees = n => '₹' + Number(n).toLocaleString('en-IN');
+        const clip = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+
+        function discordBody(o) {
+            const b = o.breakdown || { total: o.total };
+            const items = o.itemLines.map(l => `• ${l.qty} × ${l.title} (${l.format}) — ${rupees(l.unit * l.qty)}`).join('\n');
+            const money = b.subtotal !== undefined ? `Subtotal ${rupees(b.subtotal)}${b.discount ? ` • Discount -${rupees(b.discount)}` : ''} • Shipping ${b.shipping ? rupees(b.shipping) : 'FREE'}\n**TOTAL ${rupees(b.total)}**` : `**TOTAL ${rupees(o.total)}**`;
+            return {
+                username: 'Manga Clash Orders',
+                allowed_mentions: { parse: [] },
+                embeds: [{
+                    title: `🛒 New order ${o.id}`, color: 0xff6fa8, timestamp: new Date(o.at).toISOString(),
+                    fields: [
+                        { name: '👤 Customer', value: clip(`${o.ship.name}\n📞 ${o.ship.phone}${o.email ? '\n✉️ ' + o.email : ''}`, 1000) },
+                        { name: '📦 Deliver to', value: clip(`${o.ship.address}\n${o.ship.city} — ${o.ship.zip}`, 1000) },
+                        { name: '📚 Items', value: clip(items, 1000) },
+                        { name: '💰 Amount', value: clip(money, 1000) },
+                        { name: '💳 Payment', value: PAY_LABEL[o.payment] || o.payment }
+                    ]
+                }]
+            };
+        }
+
+        function formBody(o) {
+            return { _subject: `New order ${o.id} — ${rupees(o.total)}`, order_id: o.id, name: o.ship.name, phone: o.ship.phone, email: o.email || '', address: `${o.ship.address}, ${o.ship.city} - ${o.ship.zip}`, items: o.items, total: rupees(o.total), payment: PAY_LABEL[o.payment] || o.payment };
+        }
+
+        const inFlight = new Set();
+        function patchStoredOrder(o) {
+            const all = loadSaved('mcOrders', []), i = all.findIndex(x => x.id === o.id);
+            if (i > -1) { all[i].delivery = o.delivery; save('mcOrders', all); }
+        }
+
+        async function deliverOrder(o) {
+            if (!o.itemLines || inFlight.has(o.id)) return;
+            inFlight.add(o.id);
+            o.delivery = o.delivery || {};
+            await Promise.all(orderChannels().filter(c => o.delivery[c] !== 'ok').map(async c => {
+                try {
+                    let r = { ok: true };
+                    if (c === 'discord') r = await fetch(ORDER_DISCORD_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(discordBody(o)) });
+                    else if (c === 'sheet') await fetch(ORDER_SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) });
+                    else r = await fetch(ORDER_FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(formBody(o)) });
+                    o.delivery[c] = r.ok ? 'ok' : 'fail';
+                } catch { o.delivery[c] = 'fail'; }
+            }));
+            inFlight.delete(o.id);
+            patchStoredOrder(o);
+        }
+
+        // retry anything that failed (offline, blocked, etc.)
+        async function flushOrders() {
+            if (!orderChannels().length) return;
+            for (const o of loadSaved('mcOrders', [])) {
+                if (o.itemLines && orderChannels().some(c => o.delivery?.[c] !== 'ok')) await deliverOrder(o);
+            }
+        }
+        window.addEventListener('online', flushOrders);
+
+        async function sendTestOrder() {
+            if (!orderChannels().length) return showToast('Nothing is connected yet', 'crimson');
+            const o = { id: 'TEST-' + Math.floor(1000 + Math.random() * 9000), at: Date.now(), total: 499, email: '', payment: 'COD', breakdown: { subtotal: 449, discount: 0, shipping: 49, total: 498 }, ship: { name: 'Test Customer', phone: '9876543210', address: 'This is a test order', city: 'Test City', zip: '000000' }, itemLines: [{ title: 'Test Manga, Vol. 1', format: 'Paperback', qty: 1, unit: 449 }], items: '1 × Test Manga, Vol. 1', delivery: {} };
+            o.total = 498; showToast('Sending test order…', 'cyan');
+            await deliverOrder(o);
+            const msg = Object.entries(o.delivery).map(([c, v]) => `${CHANNEL_NAMES[c]}: ${v === 'ok' ? '✅ sent' : '❌ failed'}`).join(' • ');
+            showToast(msg, Object.values(o.delivery).every(v => v === 'ok') ? 'cyan' : 'crimson');
+        }
+
+        async function resendOrder(id) {
+            const o = loadSaved('mcOrders', []).find(x => x.id === id);
+            if (o) { await deliverOrder(o); renderAdmin(); }
+        }
+
+        function deliveryBadge(o) {
+            if (!o.itemLines) return '<small>local only</small>';
+            const ch = orderChannels();
+            if (!ch.length) return '<small>⚠️ not sent (no channel set)</small>';
+            const ok = ch.every(c => o.delivery?.[c] === 'ok');
+            return ok ? '<small>✅ delivered to you</small>' : `<small>⏳ not delivered yet</small> <button type="button" class="admin-ghost" style="margin:0 0 0 6px;padding:2px 10px" onclick="resendOrder('${esc(o.id)}')">Resend</button>`;
+        }
+
+        function deliveryPanel() {
+            const ch = orderChannels();
+            const chips = Object.keys(CHANNEL_RULES).map(c => `<span class="chip ${ch.includes(c) ? 'on' : ''}">${ch.includes(c) ? '✅' : '⚪'} ${CHANNEL_NAMES[c]}</span>`).join('');
+            return `<div class="panel" style="margin-bottom:14px"><h4>📡 Order delivery</h4><div class="chips">${chips}</div>
+                ${ch.length ? '<button class="admin-btn" onclick="sendTestOrder()">📨 Send test order</button>' : `<p class="admin-note" style="margin-top:10px">⚠️ <b>Orders are not reaching you yet.</b> Customers can place orders, but nothing is sent anywhere. Fastest fix (2 minutes): in Discord, open a private channel → <b>Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL</b>, then paste it between the quotes of <code>ORDER_DISCORD_WEBHOOK</code> near the top of this file's script.</p>`}</div>`;
+        }
+
+        // ---------- stock ----------
+        const DEFAULT_STOCK = { pb: 20, hc: 10, box: 5 };
+        const fmtKey = f => f === 'Paperback' ? 'pb' : 'hc';
+
+        function getStock(id, format, vol, all = loadSaved('mcStock', {})) {
+            const d = all[id] || {};
+            if (format === 'Full Box Set') return d.box ?? DEFAULT_STOCK.box;
+            const k = fmtKey(format), o = d.over && d.over[vol];
+            if (o && o[k] !== undefined) return o[k];
+            return d[k] ?? DEFAULT_STOCK[k];
+        }
+
+        function setStockValue(all, id, format, vol, value) {
+            const d = all[id] ??= {};
+            if (format === 'Full Box Set') d.box = value;
+            else ((d.over ??= {})[vol] ??= {})[fmtKey(format)] = value;
+        }
+
+        function cartQtyFor(id, format, vol) {
+            return state.cart.filter(c => c.id === id && c.format === format && c.vol === vol).reduce((n, c) => n + c.qty, 0);
+        }
+
+        // ---------- admin panel ----------
+        const THEMES = {
+            Sakura: ['#ff6fa8', '#16112e'], Ocean: ['#38bdf8', '#08182b'], Matcha: ['#8bd450', '#0f1f14'],
+            Sunset: ['#ff9a4d', '#2a1020'], Violet: ['#a882ff', '#140f2b'], Paper: ['#e0457b', '#f6f1ea']
+        };
+        let adminTab = 'overview', adminStockId = 1;
+
+        const hexOk = h => /^#[0-9a-f]{6}$/i.test(h);
+        const lum = hex => { const n = parseInt(hex.slice(1), 16); const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+
+        function applyAdminTheme(t) {
+            t = t || loadSaved('mcAdminTheme', null) || { accent: THEMES.Sakura[0], bg: THEMES.Sakura[1] };
+            if (!hexOk(t.accent) || !hexOk(t.bg)) t = { accent: THEMES.Sakura[0], bg: THEMES.Sakura[1] };
+            const m = document.getElementById('adminModal').style;
+            m.setProperty('--ad-accent', t.accent);
+            m.setProperty('--ad-bg', t.bg);
+            m.setProperty('--ad-text', lum(t.bg) > .5 ? '#241d3a' : '#ece9f8');
+            m.setProperty('--ad-on', lum(t.accent) > .45 ? '#111111' : '#ffffff');
+            return t;
+        }
+
+        function pickTheme(name) {
+            const [accent, bg] = THEMES[name];
+            save('mcAdminTheme', { accent, bg, name });
+            applyAdminTheme(); renderAdmin();
+        }
+        function previewTheme() {
+            applyAdminTheme({ accent: document.getElementById('thAccent').value, bg: document.getElementById('thBg').value });
+        }
+        function saveCustomTheme() {
+            const t = { accent: document.getElementById('thAccent').value, bg: document.getElementById('thBg').value, name: 'Custom' };
+            save('mcAdminTheme', t); applyAdminTheme(); showToast("Admin theme saved", "cyan");
+        }
+        function setAdminTab(t) { adminTab = t; renderAdmin(); }
+        function setAdminStock(id) { adminStockId = Number(id); renderAdmin(); }
+
+        const esc = v => String(v).replace(/[<>&"]/g, '');
+
+        function tabPrices() {
+            return `<h4>Prices (₹ per volume; Complete Set = whole series)</h4>
+                <div class="admin-scroll"><table><tr><th>Manga</th>${PRICE_FIELDS.map(f => `<th>${f[1]}</th>`).join('')}</tr>
+                ${MANGA_CATALOG.map(m => `<tr><td>${m.series}</td>${PRICE_FIELDS.map(([k]) => `<td><input type="number" min="1" step="1" value="${m[k]}" data-id="${m.id}" data-key="${k}" aria-label="${m.series} ${k}"></td>`).join('')}</tr>`).join('')}</table></div>
+                <button class="admin-btn" onclick="savePrices()">💾 Save prices</button>`;
+        }
+
+        function tabStock() {
+            const m = MANGA_CATALOG.find(x => x.id === adminStockId);
+            const rows = Array.from({ length: m.volumes }, (_, i) => i + 1).map(v => {
+                const pb = getStock(m.id, 'Paperback', v), hc = getStock(m.id, 'Collector Hardcover', v);
+                return `<tr><td>Vol. ${v}</td><td><input type="number" min="0" step="1" value="${pb}" data-v="${v}" data-f="Paperback" class="${pb <= 3 ? 'low' : ''}"></td><td><input type="number" min="0" step="1" value="${hc}" data-v="${v}" data-f="Collector Hardcover" class="${hc <= 3 ? 'low' : ''}"></td></tr>`;
+            }).join('');
+            return `<h4>Stock (copies available)</h4>
+                <label>Series<select id="stockSeries" onchange="setAdminStock(this.value)">${MANGA_CATALOG.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.series}</option>`).join('')}</select></label>
+                <div class="admin-row" style="margin-top:12px"><label style="flex:1;margin:0">Complete sets in stock<input id="stockBox" type="number" min="0" step="1" value="${getStock(m.id, 'Full Box Set')}"></label>
+                <label style="flex:1;margin:0">Set ALL volumes to (paperback)<input id="stockBulkPb" type="number" min="0" step="1" placeholder="e.g. 25"></label>
+                <label style="flex:1;margin:0">Set ALL volumes to (hardcover)<input id="stockBulkHc" type="number" min="0" step="1" placeholder="e.g. 10"></label></div>
+                <p class="admin-note">Red boxes are low stock (3 or fewer). At 0, customers see "Sold out". Bulk fields overwrite every volume of this series when you save.</p>
+                <div class="admin-scroll tall"><table><tr><th>Volume</th><th>Paperback</th><th>Hardcover</th></tr>${rows}</table></div>
+                <button class="admin-btn" onclick="saveStock()">💾 Save stock</button>`;
+        }
+
+        function tabOrders() {
+            const orders = loadSaved('mcOrders', []);
+            flushOrders();
+            return `${deliveryPanel()}<h4>Orders (${orders.length})</h4><div class="admin-scroll tall">${orders.length ? orders.slice().reverse().map(o => `<p class="admin-order"><b>${esc(o.id)}</b> ₹${Number(o.total).toLocaleString('en-IN')} • ${esc(PAY_LABEL[o.payment] || o.payment)} ${deliveryBadge(o)}<br><small>${esc(o.items)}</small>${o.ship ? `<br><small>📦 ${[o.ship.name, o.ship.phone, o.ship.address, o.ship.city, o.ship.zip].map(esc).join(' • ')}</small>` : ''}</p>`).join('') : '<p class="admin-order">No orders yet.</p>'}</div>`;
+        }
+
+        function tabCustomers() {
+            const users = Object.entries(loadSaved('mcUsers', {})).sort((a, b) => b[1].joined - a[1].joined);
+            const orders = loadSaved('mcOrders', []);
+            return `<h4>Customers (${users.length})</h4><div class="admin-scroll tall">${users.length ? users.map(([email, u]) => `<p class="admin-order"><b>${esc(u.name)}</b> • ${esc(email)}<br><small>📞 ${esc(u.phone || '-')} • joined ${new Date(u.joined).toLocaleDateString('en-IN')} • ${orders.filter(o => o.email === email).length} orders</small>${u.address ? `<br><small>📦 ${[u.address, u.city, u.zip].map(esc).join(', ')}</small>` : ''}</p>`).join('') : '<p class="admin-order">No customer accounts yet.</p>'}</div>
+                <p class="admin-note">Passwords are never shown. Accounts are stored in this browser only.</p>`;
+        }
+
+        function tabTheme() {
+            const t = applyAdminTheme();
+            return `<h4>Admin theme</h4>
+                <div class="swatches">${Object.entries(THEMES).map(([n, [ac, bg]]) => `<button type="button" class="swatch" onclick="pickTheme('${n}')" style="background:${bg};border-color:${ac};color:${lum(bg) > .5 ? '#241d3a' : '#fff'}"><i style="background:${ac}"></i>${n}</button>`).join('')}</div>
+                <h4>Custom colours</h4>
+                <div class="admin-row"><label style="flex:1;margin:0">Accent<input id="thAccent" type="color" value="${t.accent}" oninput="previewTheme()"></label>
+                <label style="flex:1;margin:0">Background<input id="thBg" type="color" value="${t.bg}" oninput="previewTheme()"></label></div>
+                <button class="admin-btn" onclick="saveCustomTheme()">🎨 Save custom theme</button>
+                <h4>Discord invite link</h4>
+                <div class="admin-row"><input id="adminDiscord" placeholder="https://discord.gg/yourcode" value="${esc(loadSaved('mcDiscord', DISCORD_INVITE))}"><button class="admin-btn" onclick="saveDiscord()">💬 Save</button></div>`;
+        }
+
+        function renderAdmin() {
+            const box = document.getElementById('adminContent');
+            applyAdminTheme();
+            if (!adminLoggedIn) {
+                document.querySelector('#adminModal .admin-card').classList.remove('wide');
+                box.innerHTML = `
+                    <div id="adminForm" onkeydown="if (event.key === 'Enter') adminLogin(event)">
+                        <h3>Admin Login</h3>
+                        <label>Username<input id="adminUser" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
+                        <label>Password<input id="adminPass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" required></label>
+                        <p id="adminError" class="admin-error" role="alert"></p>
+                        <button type="button" id="adminLoginBtn" class="admin-btn" onclick="adminLogin(event)">🔑 Log in</button>
+                    </div>`;
+                return;
+            }
+            const tabs = [['overview', '📊', 'Overview'], ['prices', '₹', 'Prices'], ['stock', '📦', 'Stock'], ['orders', '🧾', 'Orders'], ['customers', '👥', 'Customers'], ['theme', '🎨', 'Theme']];
+            const h = new Date().getHours(), hello = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+            document.querySelector('#adminModal .admin-card').classList.add('wide');
+            box.innerHTML = `
+                <div class="admin-shell">
+                    <aside class="admin-side">
+                        <div class="admin-head"><div class="admin-avatar">R</div><div><h3>rip_noty</h3><small>Store Admin</small></div></div>
+                        <nav class="admin-tabs">${tabs.map(([k, ic, l]) => `<button type="button" class="${adminTab === k ? 'on' : ''}" onclick="setAdminTab('${k}')"><span>${ic}</span>${l}</button>`).join('')}</nav>
+                        <button class="admin-ghost" onclick="adminLogout()">🚪 Log out</button>
+                    </aside>
+                    <section class="admin-main">
+                        <div class="admin-hello"><h2>${hello}, boss 👋</h2><small>${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</small></div>
+                        <div class="admin-pane">${{ overview: tabOverview, prices: tabPrices, stock: tabStock, orders: tabOrders, customers: tabCustomers, theme: tabTheme }[adminTab]()}</div>
+                        <p class="admin-note">Changes are saved in this browser only. Other visitors don't see them.</p>
+                    </section>
+                </div>`;
+            countUp();
+        }
+
+        function stockStats() {
+            const all = loadSaved('mcStock', {});
+            let copies = 0, value = 0, out = 0; const low = [], per = [];
+            MANGA_CATALOG.forEach(m => {
+                let c = 0, l = 0;
+                for (let v = 1; v <= m.volumes; v++) {
+                    [['Paperback', m.price], ['Collector Hardcover', m.hardcoverPrice]].forEach(([f, pr]) => {
+                        const n = getStock(m.id, f, v, all);
+                        c += n; value += n * pr;
+                        if (n <= 3) { l++; low.push({ m, f, v, n }); }
+                        if (n <= 0) out++;
+                    });
+                }
+                const bx = getStock(m.id, 'Full Box Set', null, all);
+                c += bx; value += bx * m.boxSetPrice; copies += c;
+                per.push({ m, c, l, slots: m.volumes * 2 });
+            });
+            return { copies, value, out, low, per };
+        }
+
+        function countUp() {
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('#adminContent [data-count]').forEach(el => {
+                const to = Number(el.dataset.count), money = el.dataset.money === '1', t0 = performance.now();
+                const fmt = n => money ? inr(Math.round(n)) : Math.round(n).toLocaleString('en-IN');
+                if (calm) { el.textContent = fmt(to); return; }
+                (function step(t) {
+                    const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+                    el.textContent = fmt(to * e);
+                    if (k < 1 && el.isConnected) requestAnimationFrame(step);
+                })(t0);
+            });
+        }
+
+        function tabOverview() {
+            const orders = loadSaved('mcOrders', []), st = stockStats();
+            const revenue = orders.reduce((n, o) => n + (Number(o.total) || 0), 0);
+            const kpis = [
+                ['Revenue', revenue, 1, '💰'], ['Orders', orders.length, 0, '🧾'], ['Avg order', orders.length ? revenue / orders.length : 0, 1, '📈'],
+                ['Copies in stock', st.copies, 0, '📚'], ['Stock value', st.value, 1, '🏦'], ['Low / sold out', st.low.length, 0, st.low.length ? '⚠️' : '✅']
+            ];
+            // last 7 days revenue
+            const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (6 - i)); return d; });
+            const daily = days.map(d => orders.filter(o => o.at && new Date(o.at).setHours(0, 0, 0, 0) === d.getTime()).reduce((n, o) => n + Number(o.total), 0));
+            const max = Math.max(...daily, 1);
+            const chart = daily.some(v => v > 0)
+                ? `<svg viewBox="0 0 280 120" class="chart" role="img" aria-label="Revenue, last 7 days">${daily.map((v, i) => { const hgt = Math.max(3, v / max * 82); return `<g><title>${days[i].toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: ${inr(v)}</title><rect x="${i * 40 + 6}" y="${96 - hgt}" width="28" height="${hgt}" rx="7" fill="var(--ad-accent)" opacity="${v ? 1 : .25}" class="bar" style="animation-delay:${i * 70}ms"/><text x="${i * 40 + 20}" y="114" text-anchor="middle" font-size="9" fill="currentColor" opacity=".7">${days[i].toLocaleDateString('en-IN', { weekday: 'short' }).slice(0, 2)}</text></g>`; }).join('')}</svg>`
+                : '<p class="empty">Sales will appear here after your first orders.</p>';
+            // top sellers
+            const units = {};
+            orders.forEach(o => (o.lines || []).forEach(l => { const m = MANGA_CATALOG.find(x => x.id === l.id); if (m) units[m.series] = (units[m.series] || 0) + l.qty; }));
+            const top = Object.entries(units).sort((a, b) => b[1] - a[1]).slice(0, 5), topMax = top.length ? top[0][1] : 1;
+            const sellers = top.length ? top.map(([n, u]) => `<div class="hbar"><span>${n}</span><i style="width:${u / topMax * 100}%"></i><b>${u}</b></div>`).join('') : '<p class="empty">No sales yet.</p>';
+            // stock health
+            const health = st.per.map(({ m, l, slots }) => `<div class="hbar" title="${l} low or sold-out"><span>${m.series}</span><i class="${l ? 'warn' : ''}" style="width:${Math.max(4, (slots - l) / slots * 100)}%"></i><b>${l ? l + ' low' : 'OK'}</b></div>`).join('');
+            const alerts = st.low.length ? st.low.slice(0, 8).map(({ m, f, v, n }) => `<button type="button" class="alert-row" onclick="adminStockId=${m.id};setAdminTab('stock')"><span>${n <= 0 ? '🔴' : '🟠'} ${m.series} Vol. ${v} (${f === 'Paperback' ? 'PB' : 'HC'})</span><b>${n <= 0 ? 'Sold out' : n + ' left'}</b></button>`).join('') + (st.low.length > 8 ? `<p class="empty">+ ${st.low.length - 8} more</p>` : '') : '<p class="empty">✅ Everything is well stocked.</p>';
+            const warn = orderChannels().length ? '' : '<p class="admin-note" style="margin:0 0 14px">⚠️ <b>Orders are not being sent to you yet.</b> Open the <b>Orders</b> tab for the 2-minute setup.</p>';
+            return `${warn}<div class="kpis">${kpis.map(([l, v, money, ic], i) => `<div class="kpi" data-tilt style="animation-delay:${i * 70}ms"><em>${ic}</em><b data-count="${v}" data-money="${money}">0</b><small>${l}</small></div>`).join('')}</div>
+                <div class="dash-grid">
+                    <div class="panel wide2"><h4>Revenue · last 7 days</h4>${chart}</div>
+                    <div class="panel"><h4>Top sellers</h4>${sellers}</div>
+                    <div class="panel"><h4>⚠ Stock alerts</h4>${alerts}</div>
+                    <div class="panel wide2"><h4>Stock health by series</h4><div class="health">${health}</div></div>
+                </div>
+                <div class="quick"><button class="admin-btn" onclick="setAdminTab('stock')">📦 Edit stock</button><button class="admin-btn" onclick="setAdminTab('prices')">₹ Edit prices</button><button class="admin-btn" onclick="setAdminTab('orders')">🧾 View orders</button></div>`;
+        }
+
+        function saveDiscord() {
+            const url = document.getElementById('adminDiscord').value.trim();
+            if (!isInvite(url)) return showToast("Enter a link like https://discord.gg/yourcode", "crimson");
+            showToast(save('mcDiscord', url) ? "Discord link saved" : "This browser blocked saving", "cyan");
+        }
+
+        function savePrices() {
+            const prices = {};
+            const inputs = [...document.querySelectorAll('#adminContent input[data-id]')];
+            if (inputs.some(i => !(Number(i.value) > 0))) return showToast("Every price must be above 0", "crimson");
+            inputs.forEach(i => (prices[i.dataset.id] ??= {})[i.dataset.key] = Number(i.value));
+            const ok = save('mcPricesINR', prices);
+            MANGA_CATALOG.forEach(m => Object.assign(m, prices[m.id]));
+            renderCatalog();
+            renderCart();
+            showToast(ok ? "Prices updated" : "Updated until you reload (saving is blocked)", "cyan");
+        }
+
+        function saveStock() {
+            const all = loadSaved('mcStock', {});
+            const id = adminStockId, inputs = [...document.querySelectorAll('#adminContent input[data-v]')];
+            const num = el => el.value.trim() === '' ? null : Math.floor(Number(el.value));
+            const vals = [...inputs.map(num), num(document.getElementById('stockBox'))].filter(v => v !== null);
+            if (vals.some(v => !Number.isFinite(v) || v < 0 || v > 100000)) return showToast("Stock must be a whole number, 0 or more", "crimson");
+            const bulk = { Paperback: num(document.getElementById('stockBulkPb')), 'Collector Hardcover': num(document.getElementById('stockBulkHc')) };
+            if (Object.values(bulk).some(v => v !== null && (!Number.isFinite(v) || v < 0))) return showToast("Bulk stock must be 0 or more", "crimson");
+            inputs.forEach(i => {
+                const f = i.dataset.f, v = bulk[f] ?? num(i);
+                if (v !== null) setStockValue(all, id, f, Number(i.dataset.v), v);
+            });
+            const box = num(document.getElementById('stockBox'));
+            if (box !== null) setStockValue(all, id, 'Full Box Set', null, box);
+            showToast(save('mcStock', all) ? "Stock updated" : "This browser blocked saving", "cyan");
+            renderAdmin(); renderCart();
+        }
+
+        // ===== CUSTOMER ACCOUNTS (saved in this browser; "remember me" keeps them logged in) =====
+        const getUsers = () => loadSaved('mcUsers', {});
+        function currentEmail() { try { return sessionStorage.getItem('mcSession') || localStorage.getItem('mcSession') || null; } catch { return null; } }
+        function currentUser() { const e = currentEmail(), u = e && getUsers()[e]; return u ? { email: e, ...u } : null; }
+        function setSession(email, keep) {
+            try { sessionStorage.removeItem('mcSession'); localStorage.removeItem('mcSession'); (keep ? localStorage : sessionStorage).setItem('mcSession', email); } catch { }
+        }
+        function clearSession() { try { sessionStorage.removeItem('mcSession'); localStorage.removeItem('mcSession'); } catch { } }
+
+        let acctMode = 'login', acctFails = 0, acctLock = 0;
+
+        function toggleAccount(open) {
+            const m = document.getElementById('accountModal');
+            if (!m) return;
+            m.classList.toggle('open', open);
+            if (open) { acctMode = currentUser() ? 'profile' : acctMode === 'profile' ? 'login' : acctMode; renderAccount(); }
+        }
+        function setAcctMode(m) { acctMode = m; renderAccount(); }
+        const acctMsg = t => { const el = document.getElementById('acctError'); if (el) el.textContent = t; };
+        const acctVal = id => document.getElementById(id).value.trim();
+
+        function refreshAccountBtn() {
+            const u = currentUser();
+            const label = document.getElementById('acctBtnLabel');
+            if (label) label.textContent = u ? u.name.split(' ')[0] : 'Log in';
+            const hint = document.getElementById('cartAcctHint');
+            if (hint) hint.classList.toggle('hidden', !!u);
+        }
+
+        function prefillShipping() {
+            const u = currentUser(); if (!u) return;
+            Object.entries({ shipName: u.name, shipPhone: u.phone, shipAddress: u.address, shipCity: u.city, shipZip: u.zip }).forEach(([id, v]) => {
+                const el = document.getElementById(id); if (el && !el.value && v) el.value = v;
+            });
+        }
+
+        function rememberShipping(ship) {
+            const e = currentEmail(); if (!e) return;
+            const users = getUsers(); if (!users[e]) return;
+            Object.assign(users[e], { phone: ship.phone, address: ship.address, city: ship.city, zip: ship.zip });
+            save('mcUsers', users);
+        }
+
+        function acctDone(u, msg) {
+            refreshAccountBtn(); prefillShipping(); acctMode = 'profile'; renderAccount();
+            showToast(msg, 'cyan');
+        }
+
+        function acctSignup() {
+            const name = acctVal('acName'), email = acctVal('acEmail').toLowerCase(), phone = acctVal('acPhone'), pass = document.getElementById('acPass').value;
+            if (name.length < 2) return acctMsg('Please enter your name.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return acctMsg('Enter a valid email address.');
+            if (phone && !/^\d{7,15}$/.test(phone.replace(/[\s()+-]/g, ''))) return acctMsg('Enter a valid phone number or leave it empty.');
+            if (pass.length < 6) return acctMsg('Password must be at least 6 characters.');
+            const users = getUsers();
+            if (users[email]) return acctMsg('An account with this email already exists. Please log in.');
+            const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            users[email] = { name, phone, salt, hash: sha256Hex(salt + pass), joined: Date.now() };
+            if (!save('mcUsers', users)) return acctMsg("This browser (or preview) blocks saving, so the account can't be saved. Open the file in a normal browser.");
+            setSession(email, document.getElementById('acKeep').checked);
+            acctDone(users[email], `Welcome to Manga Clash, ${name.split(' ')[0]}!`);
+        }
+
+        function acctLogin() {
+            if (Date.now() < acctLock) return acctMsg(`Too many tries. Take a breath and try again in ${Math.ceil((acctLock - Date.now()) / 1000)}s.`);
+            const email = acctVal('acEmail').toLowerCase(), pass = document.getElementById('acPass').value;
+            const u = getUsers()[email];
+            if (!u || sha256Hex(u.salt + pass) !== u.hash) {
+                if (++acctFails >= 5) { acctLock = Date.now() + 30000; acctFails = 0; }
+                return acctMsg("That email or password doesn't match. Try again?");
+            }
+            acctFails = 0;
+            setSession(email, document.getElementById('acKeep').checked);
+            acctDone(u, `Welcome back, ${u.name.split(' ')[0]}!`);
+        }
+
+        function acctLogout() { clearSession(); acctMode = 'login'; refreshAccountBtn(); renderAccount(); showToast('Logged out', 'cyan'); }
+
+        function acctSaveDetails() {
+            const e = currentEmail(), users = getUsers(); if (!e || !users[e]) return;
+            const phone = acctVal('acPhone');
+            if (phone && !/^\d{7,15}$/.test(phone.replace(/[\s()+-]/g, ''))) return acctMsg('Enter a valid phone number.');
+            Object.assign(users[e], { phone, address: acctVal('acAddr'), city: acctVal('acCity'), zip: acctVal('acZip') });
+            showToast(save('mcUsers', users) ? 'Details saved' : 'This browser blocked saving', 'cyan');
+            acctMsg('');
+        }
+
+        function renderAccount() {
+            const box = document.getElementById('accountContent');
+            const u = currentUser();
+            const key = "onkeydown=\"if (event.key === 'Enter') ";
+            if (u) {
+                const orders = loadSaved('mcOrders', []).filter(o => o.email === u.email).reverse();
+                box.innerHTML = `
+                    <div class="admin-head"><div class="admin-avatar">${esc(u.name[0].toUpperCase())}</div><div><h3>${esc(u.name)}</h3><small>${esc(u.email)}</small></div></div>
+                    <p class="admin-note">✅ You're logged in and will stay logged in on this device.</p>
+                    <h4>Saved delivery details</h4>
+                    <label>Phone<input id="acPhone" type="tel" value="${esc(u.phone || '')}" maxlength="20"></label>
+                    <label>Address<input id="acAddr" value="${esc(u.address || '')}" maxlength="250"></label>
+                    <div class="admin-row"><label style="flex:1">City<input id="acCity" value="${esc(u.city || '')}" maxlength="60"></label><label style="flex:1">PIN / ZIP<input id="acZip" value="${esc(u.zip || '')}" maxlength="12"></label></div>
+                    <p id="acctError" class="admin-error" role="alert"></p>
+                    <div class="admin-row"><button class="admin-btn" onclick="acctSaveDetails()">💾 Save details</button><button class="admin-ghost" style="margin:4px 0 0" onclick="acctLogout()">🚪 Log out</button></div>
+                    <h4>My orders (${orders.length})</h4>
+                    <div class="admin-scroll">${orders.length ? orders.map(o => `<p class="admin-order"><b>${esc(o.id)}</b> ₹${Number(o.total).toLocaleString('en-IN')}${o.at ? ' • ' + new Date(o.at).toLocaleDateString('en-IN') : ''}<br><small>${esc(o.items)}</small></p>`).join('') : '<p class="admin-order">No orders yet.</p>'}</div>`;
+                return;
+            }
+            const signup = acctMode === 'signup';
+            box.innerHTML = `
+                <div id="acctForm" ${key}${signup ? 'acctSignup()' : 'acctLogin()'}">
+                    <h3>${signup ? 'Create account' : 'Welcome back'}</h3>
+                    <div class="admin-tabs"><button type="button" class="${signup ? '' : 'on'}" onclick="setAcctMode('login')">🔑 Log in</button><button type="button" class="${signup ? 'on' : ''}" onclick="setAcctMode('signup')">✨ Sign up</button></div>
+                    ${signup ? '<label>Full name<input id="acName" autocomplete="name" maxlength="80"></label>' : ''}
+                    <label>Email<input id="acEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+                    ${signup ? '<label>Phone (optional)<input id="acPhone" type="tel" autocomplete="tel" maxlength="20"></label>' : ''}
+                    <label>Password${signup ? ' (6+ characters)' : ''}<input id="acPass" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}"></label>
+                    <label style="display:flex;gap:8px;align-items:center"><input id="acKeep" type="checkbox" checked style="width:auto;margin:0"> Keep me logged in on this device</label>
+                    <p id="acctError" class="admin-error" role="alert"></p>
+                    <button type="button" class="admin-btn" onclick="${signup ? 'acctSignup()' : 'acctLogin()'}">${signup ? '✨ Create account' : '🔑 Log in'}</button>
+                </div>`;
+        }
+
+        // keep Cart autofilled for logged-in customers
+        { const open = toggleCart; toggleCart = function (o) { open.apply(this, arguments); if (o) prefillShipping(); }; }
+
+        // ==========================================
+        // 9. TOAST NOTIFICATIONS
+        // ==========================================
+        function showToast(message, accent = 'crimson') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const borderClass = accent === 'cyan' ? 'border-cyan/60' : accent === 'crimson' ? 'border-crimson/60' : 'border-white/20';
+            const iconHtml = accent === 'cyan' 
+                ? '<i class="fa-solid fa-circle-check text-cyan"></i>' 
+                : '<i class="fa-solid fa-heart text-crimson"></i>';
+
+            toast.className = `toast-enter glass-panel border ${borderClass} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs text-white pointer-events-auto`;
+            toast.innerHTML = `
+                ${iconHtml}
+                <span class="font-medium leading-snug">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            while (container.children.length > 3) container.firstElementChild.remove();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        document.getElementById('quickViewModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQuickView();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeQuickView();
+                toggleCart(false);
+                toggleAdmin(false);
+                toggleAccount(false);
+            }
+        });
+
+        // ==========================================
+        // 10. INITIALIZE APP
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            applySavedPrices();
+            flushOrders();
+            refreshAccountBtn();
+            renderHeroSpotlight();
+            renderGenrePills();
+            renderSeriesMenu();
+            renderCatalog();
+            updateWishlistUIState();
+            updateCartBadge();
+        });
+
+        // ===== 3D & ANIMATION EFFECTS =====
+        (() => {
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (calm) return;
+
+            // Pointer-driven 3D tilt for cards and the hero book
+            let active = null;
+            const reset = el => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.classList.remove('is-tilting'); };
+            document.addEventListener('pointermove', e => {
+                if (e.pointerType === 'touch') return;
+                const el = e.target.closest ? e.target.closest('[data-tilt]') : null;
+                if (active && active !== el) reset(active);
+                active = el;
+                if (!el) return;
+                const b = el.getBoundingClientRect();
+                const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+                el.classList.add('is-tilting');
+                el.style.setProperty('--ry', `${((x - .5) * 18).toFixed(1)}deg`);
+                el.style.setProperty('--rx', `${((.5 - y) * 14).toFixed(1)}deg`);
+                el.style.setProperty('--mx', `${(x * 100).toFixed(0)}%`);
+                el.style.setProperty('--my', `${(y * 100).toFixed(0)}%`);
+            });
+            document.documentElement.addEventListener('pointerleave', () => { if (active) reset(active); });
+
+            // 3D starfield behind the page
+            const c = document.getElementById('starfield'), g = c.getContext('2d');
+            const stars = Array.from({ length: 160 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }));
+            const size = () => { c.width = innerWidth; c.height = innerHeight; };
+            addEventListener('resize', size); size();
+            (function tick() {
+                g.clearRect(0, 0, c.width, c.height);
+                stars.forEach((s, i) => {
+                    s.z -= .0015; if (s.z <= .05) s.z = 1;
+                    const px = c.width / 2 + (s.x / s.z) * c.width * .3, py = c.height / 2 + (s.y / s.z) * c.height * .3;
+                    g.globalAlpha = (1 - s.z) * .7;
+                    g.fillStyle = i % 3 ? '#ff6fa8' : '#7df3ff';
+                    g.beginPath(); g.arc(px, py, (1 - s.z) * 2.2, 0, 7); g.fill();
+                });
+                requestAnimationFrame(tick);
+            })();
+        })();
+
+        // Icons start as emoji; switch to Font Awesome only after its font file is confirmed loaded
+        window.addEventListener('load', () => {
+            if (!document.fonts || !document.fonts.load) return;
+            const want = ['900 16px "Font Awesome 6 Free"', '400 16px "Font Awesome 6 Free"'];
+            const check = Promise.all(want.map(f => document.fonts.load(f, '\uf004'))).then(r => r.every(x => x.length > 0)).catch(() => false);
+            Promise.race([check, new Promise(res => setTimeout(() => res(false), 4000))])
+                .then(good => document.documentElement.classList.toggle('no-fa', !good));
+        });
+    </script>
+</body>
+</html>
